@@ -2,50 +2,23 @@ import { Link } from 'react-router-dom';
 import ProductSlider from '../../product/ProductSlider/ProductSlider';
 
 const ProductSection = ({ title, products, viewAllHref }) => (
-  <section style={{ padding: '4rem 0', width: '100%' }}>
-    <div style={{
-      maxWidth: '1440px',
-      margin: '0 auto',
-      padding: '0 clamp(1rem, 4vw, 2rem)',
-    }}>
-      <div style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        gap: '0.5rem',
-        marginBottom: '2.5rem',
-      }}>
-        <h2 style={{
-          fontFamily: '"Cormorant Garamond", Georgia, serif',
-          fontSize: '2rem',
-          fontWeight: 400,
-          letterSpacing: '0.22em',
-          textTransform: 'uppercase',
-          textAlign: 'center',
-          lineHeight: 1.1,
-          color: '#1a1a1a',
-        }}>
+  <section className="py-16 w-full">
+    <div className="max-w-site mx-auto px-[clamp(1rem,4vw,2rem)]">
+      <div className="flex flex-col items-center gap-2 mb-10">
+        <h2 className="font-heading text-2xl font-normal tracking-widest uppercase text-center leading-tight text-text">
           {title}
         </h2>
         {viewAllHref && (
           <Link
             to={viewAllHref}
-            style={{
-              fontFamily: '"Jost", sans-serif',
-              fontSize: '0.75rem',
-              letterSpacing: '0.22em',
-              textTransform: 'uppercase',
-              color: '#555555',
-              textDecoration: 'underline',
-              textUnderlineOffset: '2px',
-            }}
+            className="font-body text-xs tracking-widest uppercase text-text-mid underline underline-offset-[2px]"
           >
             View all
           </Link>
         )}
       </div>
     </div>
-    <div style={{ width: '100%', paddingBottom: '1rem' }}>
+    <div className="w-full pb-4">
       <ProductSlider products={products} />
     </div>
   </section>

@@ -89,101 +89,71 @@ const ProductListingPage = () => {
   const currentSlug = isAllProducts ? null : category;
 
   return (
-    <div style={{
-      maxWidth: '1440px', margin: '0 auto',
-      padding: 'calc(var(--announcement-h) + var(--navbar-h) + 2rem) clamp(1rem, 4vw, 2rem) 5rem',
-    }}>
+    <div
+      className="max-w-site mx-auto px-[clamp(1rem,4vw,2rem)] pb-20"
+      style={{ paddingTop: 'calc(var(--announcement-h) + var(--navbar-h) + 2rem)' }}
+    >
 
       {/* Breadcrumb */}
-      <nav style={{
-        display: 'flex', alignItems: 'center', gap: '0.5rem',
-        fontFamily: '"Jost", sans-serif', fontSize: '0.75rem',
-        letterSpacing: '0.15em', textTransform: 'uppercase',
-        color: '#888888', paddingBottom: '1.5rem',
-      }}>
+      <nav className="flex items-center gap-2 font-body text-xs tracking-wider uppercase text-text-muted pb-6">
         <span
           onClick={() => navigate('/')}
-          style={{ cursor: 'pointer', color: '#888888', transition: 'color 0.2s' }}
-          onMouseEnter={e => e.currentTarget.style.color = '#1a1a1a'}
-          onMouseLeave={e => e.currentTarget.style.color = '#888888'}
+          className="cursor-pointer text-text-muted transition-colors duration-200 hover:text-text"
         >Home</span>
         <span>/</span>
-        <span style={{ color: '#1a1a1a' }}>{pageTitle}</span>
+        <span className="text-text">{pageTitle}</span>
       </nav>
 
       {/* Page header */}
-      <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-        <h1 style={{
-          fontFamily: '"Cormorant Garamond", Georgia, serif',
-          fontSize: 'clamp(2rem, 4vw, 2.75rem)',
-          fontWeight: 300, letterSpacing: '0.22em',
-          textTransform: 'uppercase', color: '#1a1a1a',
-          marginBottom: '0.5rem',
-        }}>{pageTitle}</h1>
+      <div className="text-center mb-10">
+        <h1
+          className="font-heading font-light tracking-widest uppercase text-text mb-2"
+          style={{ fontSize: 'clamp(2rem, 4vw, 2.75rem)' }}
+        >{pageTitle}</h1>
         {pageDesc && (
-          <p style={{
-            fontFamily: '"Jost", sans-serif', fontSize: '0.875rem',
-            color: '#555555', maxWidth: '600px', margin: '0 auto', lineHeight: 1.7,
-          }}>{pageDesc}</p>
+          <p className="font-body text-sm text-text-mid max-w-[600px] mx-auto leading-relaxed">{pageDesc}</p>
         )}
-        <p style={{
-          fontFamily: '"Jost", sans-serif', fontSize: '0.75rem',
-          letterSpacing: '0.12em', color: '#888888', marginTop: '0.5rem',
-        }}>
+        <p className="font-body text-xs tracking-[0.12em] text-text-muted mt-2">
           {filtered.length} product{filtered.length !== 1 ? 's' : ''}
         </p>
       </div>
 
       {/* Toolbar */}
-      <div style={{ paddingBottom: '2rem', borderBottom: '1px solid #e5e5e5' }}>
+      <div className="pb-8 border-b border-border">
         {/* Row 1: Filter toggle + Sort */}
-        <div style={{
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          gap: '1rem', marginBottom: '0.875rem',
-        }}>
+        <div className="flex items-center justify-between gap-4 mb-3.5">
           <FilterToggleBtn
             active={showFilters}
             count={activeFiltersCount}
             onClick={() => setShowFilters(p => !p)}
           />
           {/* Sort */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span style={{
-              fontFamily: '"Jost", sans-serif', fontSize: '0.75rem',
-              letterSpacing: '0.12em', color: '#888888',
-            }}>Sort by</span>
-            <div style={{ position: 'relative' }}>
+          <div className="flex items-center gap-2">
+            <span className="font-body text-xs tracking-[0.12em] text-text-muted">Sort by</span>
+            <div className="relative">
               <select
                 value={sort}
                 onChange={e => setSort(e.target.value)}
-                className="custom-select"
-                style={{
-                  fontFamily: '"Jost", sans-serif', fontSize: '0.75rem',
-                  letterSpacing: '0.08em', color: '#1a1a1a',
-                  border: '1px solid #e5e5e5', backgroundColor: '#fff',
-                  paddingLeft: '0.75rem', paddingRight: '2rem',
-                  paddingTop: '0.5rem', paddingBottom: '0.5rem',
-                  outline: 'none', cursor: 'pointer',
-                }}
+                className="custom-select font-body text-xs tracking-wide text-text border border-border bg-white pl-3 pr-8 py-2 outline-none cursor-pointer"
               >
                 {sortOptions.map(o => (
                   <option key={o.value} value={o.value}>{o.label}</option>
                 ))}
               </select>
-              <FiChevronDown size={13} strokeWidth={1.5} style={{
-                position: 'absolute', right: '8px', top: '50%',
-                transform: 'translateY(-50%)', pointerEvents: 'none', color: '#888888',
-              }} />
+              <FiChevronDown
+                size={13}
+                strokeWidth={1.5}
+                className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-text-muted"
+              />
             </div>
           </div>
         </div>
 
-        {/* Row 2: Category tabs — scrollable on small screens */}
-        <div style={{
-          display: 'flex', alignItems: 'center', gap: '0.5rem',
-          overflowX: 'auto', paddingBottom: '2px',
-          msOverflowStyle: 'none', scrollbarWidth: 'none',
-        }}>
+        {/* Row 2: Category tabs */}
+        <div
+          className="flex items-center gap-2 overflow-x-auto pb-0.5"
+          style={{ msOverflowStyle: 'none', scrollbarWidth: 'none' }}
+        >
           <CategoryTab
             label="All"
             active={!currentSlug}
@@ -201,28 +171,18 @@ const ProductListingPage = () => {
       </div>
 
       {/* Body */}
-      <div style={{ display: 'flex', gap: '2.5rem', paddingTop: '2rem', alignItems: 'flex-start' }}>
+      <div className="flex gap-10 pt-8 items-start">
 
         {/* Sidebar filters */}
         {showFilters && (
-          <aside style={{
-            width: '220px', flexShrink: 0,
-            position: 'sticky',
-            top: 'calc(var(--announcement-h) + var(--navbar-h) + 1rem)',
-            display: 'flex', flexDirection: 'column', gap: '1.5rem',
-          }}>
+          <aside
+            className="w-[220px] shrink-0 flex flex-col gap-6"
+            style={{ position: 'sticky', top: 'calc(var(--announcement-h) + var(--navbar-h) + 1rem)' }}
+          >
             {activeFiltersCount > 0 && (
               <button
                 onClick={clearFilters}
-                style={{
-                  display: 'flex', alignItems: 'center', gap: '0.375rem',
-                  fontFamily: '"Jost", sans-serif', fontSize: '0.75rem',
-                  letterSpacing: '0.12em', color: '#888888',
-                  background: 'none', border: 'none', cursor: 'pointer',
-                  transition: 'color 0.2s',
-                }}
-                onMouseEnter={e => e.currentTarget.style.color = '#1a1a1a'}
-                onMouseLeave={e => e.currentTarget.style.color = '#888888'}
+                className="flex items-center gap-1.5 font-body text-xs tracking-[0.12em] text-text-muted bg-none border-none cursor-pointer transition-colors duration-200 hover:text-text"
               >
                 <FiX size={12} />
                 Clear all filters
@@ -233,98 +193,81 @@ const ProductListingPage = () => {
               {
                 title: 'Availability',
                 content: (
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
+                  <label className="flex items-center gap-2 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={filterInStock}
                       onChange={e => setFilterInStock(e.target.checked)}
-                      style={{ width: '14px', height: '14px', accentColor: '#1a1a1a', cursor: 'pointer' }}
+                      className="w-3.5 h-3.5 accent-text cursor-pointer"
                     />
-                    <span style={{ fontFamily: '"Jost", sans-serif', fontSize: '0.875rem', color: '#555555' }}>In Stock</span>
+                    <span className="font-body text-sm text-text-mid">In Stock</span>
                   </label>
                 ),
               },
               {
                 title: 'Size',
                 content: ALL_SIZES.map(s => (
-                  <label key={s} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
+                  <label key={s} className="flex items-center gap-2 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={filterSizes.includes(s)}
                       onChange={() => toggleItem(filterSizes, setFilterSizes, s)}
-                      style={{ width: '14px', height: '14px', accentColor: '#1a1a1a', cursor: 'pointer' }}
+                      className="w-3.5 h-3.5 accent-text cursor-pointer"
                     />
-                    <span style={{ fontFamily: '"Jost", sans-serif', fontSize: '0.875rem', color: '#555555' }}>{s}</span>
+                    <span className="font-body text-sm text-text-mid">{s}</span>
                   </label>
                 )),
               },
               {
                 title: 'Colour',
                 content: ALL_COLOURS.map(c => (
-                  <label key={c} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
+                  <label key={c} className="flex items-center gap-2 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={filterColours.includes(c)}
                       onChange={() => toggleItem(filterColours, setFilterColours, c)}
-                      style={{ width: '14px', height: '14px', accentColor: '#1a1a1a', cursor: 'pointer' }}
+                      className="w-3.5 h-3.5 accent-text cursor-pointer"
                     />
-                    <span style={{ fontFamily: '"Jost", sans-serif', fontSize: '0.875rem', color: '#555555' }}>{c}</span>
+                    <span className="font-body text-sm text-text-mid">{c}</span>
                   </label>
                 )),
               },
               {
                 title: 'Price',
                 content: PRICE_RANGES.map(r => (
-                  <label key={r.label} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
+                  <label key={r.label} className="flex items-center gap-2 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={filterPrices.includes(r.label)}
                       onChange={() => toggleItem(filterPrices, setFilterPrices, r.label)}
-                      style={{ width: '14px', height: '14px', accentColor: '#1a1a1a', cursor: 'pointer' }}
+                      className="w-3.5 h-3.5 accent-text cursor-pointer"
                     />
-                    <span style={{ fontFamily: '"Jost", sans-serif', fontSize: '0.875rem', color: '#555555' }}>{r.label}</span>
+                    <span className="font-body text-sm text-text-mid">{r.label}</span>
                   </label>
                 )),
               },
             ].map(({ title, content }) => (
-              <div key={title} style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                <h3 style={{
-                  fontFamily: '"Jost", sans-serif', fontSize: '0.6875rem',
-                  fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase',
-                  color: '#1a1a1a', borderBottom: '1px solid #e5e5e5', paddingBottom: '0.5rem',
-                }}>{title}</h3>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>{content}</div>
+              <div key={title} className="flex flex-col gap-3">
+                <h3 className="font-body text-[0.6875rem] font-bold tracking-widest uppercase text-text border-b border-border pb-2">
+                  {title}
+                </h3>
+                <div className="flex flex-col gap-2">{content}</div>
               </div>
             ))}
           </aside>
         )}
 
         {/* Grid */}
-        <div style={{ flex: 1, minWidth: 0 }}>
+        <div className="flex-1 min-w-0">
           {filtered.length > 0 ? (
             <ProductGrid products={filtered} />
           ) : (
-            <div style={{
-              display: 'flex', flexDirection: 'column',
-              alignItems: 'center', gap: '1rem',
-              paddingTop: '5rem', paddingBottom: '5rem', textAlign: 'center',
-            }}>
-              <p style={{
-                fontFamily: '"Jost", sans-serif', fontSize: '0.875rem',
-                color: '#888888', letterSpacing: '0.08em',
-              }}>No products match your filters.</p>
+            <div className="flex flex-col items-center gap-4 pt-20 pb-20 text-center">
+              <p className="font-body text-sm text-text-muted tracking-wide">No products match your filters.</p>
               {activeFiltersCount > 0 && (
                 <button
                   onClick={clearFilters}
-                  style={{
-                    fontFamily: '"Jost", sans-serif', fontSize: '0.75rem',
-                    letterSpacing: '0.22em', textTransform: 'uppercase',
-                    color: '#1a1a1a', background: 'none', border: 'none',
-                    cursor: 'pointer', textDecoration: 'underline',
-                    textUnderlineOffset: '3px', transition: 'opacity 0.2s',
-                  }}
-                  onMouseEnter={e => e.currentTarget.style.opacity = '0.6'}
-                  onMouseLeave={e => e.currentTarget.style.opacity = '1'}
+                  className="font-body text-xs tracking-widest uppercase text-text bg-none border-none cursor-pointer underline underline-offset-[3px] transition-opacity duration-200 hover:opacity-60"
                 >Clear filters</button>
               )}
             </div>
@@ -342,15 +285,7 @@ const FilterToggleBtn = ({ active, count, onClick }) => {
       onClick={onClick}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      style={{
-        display: 'flex', alignItems: 'center', gap: '0.5rem',
-        fontFamily: '"Jost", sans-serif', fontSize: '0.75rem',
-        letterSpacing: '0.22em', textTransform: 'uppercase',
-        color: active || hovered ? '#1a1a1a' : '#888888',
-        fontWeight: active ? 500 : 400,
-        background: 'none', border: 'none', cursor: 'pointer',
-        transition: 'color 0.2s',
-      }}
+      className={`flex items-center gap-2 font-body text-xs tracking-widest uppercase bg-none border-none cursor-pointer transition-colors duration-200 ${active || hovered ? 'text-text font-medium' : 'text-text-muted font-normal'}`}
     >
       <FiSliders size={14} strokeWidth={1.5} />
       <span>Filter{count > 0 ? ` (${count})` : ''}</span>
@@ -365,16 +300,13 @@ const CategoryTab = ({ label, active, onClick }) => {
       onClick={onClick}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      style={{
-        padding: '0.375rem 1rem',
-        fontFamily: '"Jost", sans-serif', fontSize: '0.75rem',
-        letterSpacing: '0.22em', textTransform: 'uppercase',
-        whiteSpace: 'nowrap',
-        backgroundColor: active ? '#1a1a1a' : 'transparent',
-        color: active ? '#fff' : hovered ? '#1a1a1a' : '#888888',
-        border: `1px solid ${active ? '#1a1a1a' : '#e5e5e5'}`,
-        cursor: 'pointer', transition: 'all 0.2s ease',
-      }}
+      className={`px-4 py-1.5 font-body text-xs tracking-widest uppercase whitespace-nowrap border cursor-pointer transition-all duration-200 ${
+        active
+          ? 'bg-text text-white border-text'
+          : hovered
+          ? 'bg-transparent text-text border-border'
+          : 'bg-transparent text-text-muted border-border'
+      }`}
     >{label}</button>
   );
 };

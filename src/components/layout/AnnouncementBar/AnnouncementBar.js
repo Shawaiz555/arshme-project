@@ -12,20 +12,8 @@ const AnnouncementBar = () => {
   }, []);
 
   return (
-    <div style={{
-      position: 'fixed',
-      top: 0,
-      left: 0,
-      right: 0,
-      height: 'var(--announcement-h)',
-      backgroundColor: '#1a1a1a',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      zIndex: 901,
-      overflow: 'hidden',
-    }}>
-      <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+    <div className="fixed top-0 left-0 right-0 h-[var(--announcement-h)] bg-[#1a1a1a] flex items-center justify-center z-[901] overflow-hidden">
+      <div className="relative w-full h-full">
         {announcementMessages.map((msg, i) => (
           <span
             key={i}

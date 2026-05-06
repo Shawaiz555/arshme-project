@@ -3,101 +3,41 @@ import { categories } from '../../../data/products';
 
 const CategoryBlocks = () => {
   return (
-    <section style={{ padding: '4rem clamp(1rem, 4vw, 2rem)' }}>
-      <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-        <p style={{
-          fontFamily: '"Jost", sans-serif',
-          fontSize: '0.75rem',
-          letterSpacing: '0.22em',
-          textTransform: 'uppercase',
-          color: '#888888',
-          marginBottom: '0.5rem',
-        }}>
+    <section className="py-16 px-[clamp(1rem,4vw,2rem)]">
+      <div className="text-center mb-10">
+        <p className="font-body text-xs tracking-widest uppercase text-text-muted mb-2">
           Shop by Category
         </p>
-        <h2 style={{
-          fontFamily: '"Cormorant Garamond", Georgia, serif',
-          fontSize: '2rem',
-          fontWeight: 400,
-          letterSpacing: '0.22em',
-          textTransform: 'uppercase',
-          color: '#1a1a1a',
-          lineHeight: 1.1,
-        }}>
+        <h2 className="font-heading text-2xl font-normal tracking-widest uppercase text-text leading-tight">
           Find Your Style
         </h2>
       </div>
 
-      <div className="cat-blocks-grid" style={{ maxWidth: '1440px', margin: '0 auto' }}>
+      <div className="cat-blocks-grid max-w-site mx-auto">
         {categories.map((cat, i) => (
           <Link
             key={cat.id}
             to={`/${cat.slug}`}
-            className="cat-card"
-            className={i === 0 ? 'featured' : ''}
-            style={{
-              position: 'relative',
-              overflow: 'hidden',
-              cursor: 'pointer',
-              display: 'block',
-            }}
+            className={`cat-card relative overflow-hidden cursor-pointer block${i === 0 ? ' featured' : ''}`}
           >
             <img
               src={cat.image}
               alt={cat.name}
-              className="cat-img"
+              className="cat-img absolute inset-0 w-full h-full object-cover transition-transform duration-[400ms] ease"
               loading="lazy"
-              style={{
-                position: 'absolute',
-                inset: 0,
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                transition: 'transform 0.4s ease',
-              }}
             />
             <div
-              className="cat-overlay"
-              style={{
-                position: 'absolute',
-                inset: 0,
-                background: 'linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 60%, transparent 100%)',
-                opacity: 0.6,
-                transition: 'opacity 0.4s ease',
-              }}
+              className="cat-overlay absolute inset-0 opacity-60 transition-opacity duration-[400ms] ease"
+              style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 60%, transparent 100%)' }}
             />
-            <div style={{
-              position: 'absolute',
-              bottom: 0,
-              left: 0,
-              padding: '1.5rem',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '0.25rem',
-              zIndex: 1,
-            }}>
-              <h3 style={{
-                fontFamily: '"Cormorant Garamond", Georgia, serif',
-                fontSize: '1.25rem',
-                fontWeight: 300,
-                color: '#fff',
-                letterSpacing: '0.08em',
-              }}>
+            <div className="absolute bottom-0 left-0 p-6 flex flex-col gap-1 z-[1]">
+              <h3 className="font-heading text-lg font-light text-white tracking-[0.08em]">
                 {cat.name}
               </h3>
-              <p style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.7)', letterSpacing: '0.15em' }}>
+              <p className="text-[0.7rem] text-white/70 tracking-wider">
                 {cat.count} styles
               </p>
-              <span style={{
-                fontSize: '0.7rem',
-                color: '#fff',
-                letterSpacing: '0.22em',
-                textTransform: 'uppercase',
-                marginTop: '0.25rem',
-                textDecoration: 'underline',
-                textDecorationColor: 'transparent',
-                transition: 'text-decoration-color 0.25s ease',
-              }}>
+              <span className="text-[0.7rem] text-white tracking-widest uppercase mt-1 underline decoration-transparent transition-[text-decoration-color] duration-[250ms] ease">
                 Shop Now
               </span>
             </div>

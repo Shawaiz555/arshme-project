@@ -27,6 +27,7 @@ const Navbar = () => {
   const cancelClose = () => {
     clearTimeout(closeTimer.current);
   };
+
   const { pathname } = useLocation();
   const isHeroPage = pathname === '/';
 
@@ -59,119 +60,48 @@ const Navbar = () => {
 
   const isTransparent = isHeroPage && !scrolled;
 
-  const headerStyle = {
-    position: 'fixed',
-    left: 0,
-    right: 0,
-    top: 'var(--announcement-h)',
-    height: 'var(--navbar-h)',
-    zIndex: 900,
-    transition: 'background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease',
-    backgroundColor: isTransparent ? 'transparent' : '#fff',
-    borderBottom: isTransparent ? 'none' : '1px solid #e5e5e5',
-    boxShadow: scrolled && !isTransparent ? '0 1px 4px rgba(0,0,0,0.06)' : 'none',
-  };
-
-  const textColor = isTransparent ? '#fff' : '#1a1a1a';
-
-  const baseFont = {
-    fontFamily: '"Jost", sans-serif',
-    color: textColor,
-  };
-
-  const iconBtnStyle = {
-    ...baseFont,
-    background: 'none',
-    border: 'none',
-    cursor: 'pointer',
-    padding: '0.5rem',
-    display: 'flex',
-    alignItems: 'center',
-    opacity: 1,
-    transition: 'opacity 0.2s ease',
-  };
-
   return (
     <>
-      <header ref={navRef} style={headerStyle}>
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          maxWidth: '100%',
-          margin: '0 auto',
-          padding: '0 clamp(1rem, 4vw, 2rem)',
-          height: '100%',
-          color: textColor,
-        }}>
-
+      <header
+        ref={navRef}
+        className={[
+          'fixed left-0 right-0 z-[900] transition-[background,border-color,box-shadow] duration-[250ms] ease',
+          'top-[var(--announcement-h)] h-[var(--navbar-h)]',
+          isTransparent ? 'bg-transparent border-b-transparent' : 'bg-white border-b border-border',
+          scrolled && !isTransparent ? 'shadow-sm' : '',
+        ].join(' ')}
+      >
+        <div
+          className={[
+            'flex items-center justify-between w-full h-full px-[clamp(1rem,4vw,2rem)]',
+            isTransparent ? 'text-white' : 'text-text',
+          ].join(' ')}
+        >
           {/* LEFT */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flex: 1 }}>
-            <Link to="/" onClick={() => setActiveMenu(null)} style={{
-              fontFamily: '"Cormorant Garamond", Georgia, serif',
-              fontSize: '1.6rem',
-              fontWeight: 300,
-              letterSpacing: '0.22em',
-              textTransform: 'uppercase',
-              color: textColor,
-            }}>
+          <div className="flex items-center gap-4 flex-1">
+            <Link
+              to="/"
+              onClick={() => setActiveMenu(null)}
+              className={`font-heading text-[1.6rem] font-light tracking-widest uppercase ${isTransparent ? 'text-white' : 'text-text'}`}
+            >
               ARSHMÉ
             </Link>
 
-            <div style={{ position: 'relative', display: 'none' }} className="lg-show">
+            <div className="relative hidden lg-show">
               <button
                 onClick={() => setRegionOpen(p => !p)}
-                style={{
-                  ...baseFont,
-                  fontSize: '0.75rem',
-                  letterSpacing: '0.15em',
-                  textTransform: 'uppercase',
-                  opacity: 0.6,
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.25rem',
-                  background: 'none',
-                  border: 'none',
-                  cursor: 'pointer',
-                  transition: 'opacity 0.2s',
-                }}
-                onMouseEnter={e => e.currentTarget.style.opacity = '1'}
-                onMouseLeave={e => e.currentTarget.style.opacity = '0.6'}
+                className={`font-body text-xs tracking-wider uppercase flex items-center gap-1 bg-none border-none cursor-pointer transition-opacity duration-200 opacity-60 hover:opacity-100 ${isTransparent ? 'text-white' : 'text-text'}`}
               >
                 <span>{activeRegion}</span>
                 <FiChevronDown size={13} strokeWidth={2} />
               </button>
               {regionOpen && (
-                <div style={{
-                  position: 'absolute',
-                  top: '100%',
-                  left: 0,
-                  marginTop: '4px',
-                  background: '#fff',
-                  border: '1px solid #e5e5e5',
-                  boxShadow: '0 4px 20px rgba(0,0,0,0.08)',
-                  zIndex: 100,
-                  minWidth: '120px',
-                }}>
+                <div className="absolute top-full left-0 mt-1 bg-white border border-border shadow-md z-[100] min-w-[120px]">
                   {regions.map(r => (
                     <button
                       key={r.code}
                       onClick={() => { setActiveRegion(r.code); setRegionOpen(false); }}
-                      style={{
-                        display: 'block',
-                        width: '100%',
-                        textAlign: 'left',
-                        padding: '0.5rem 1rem',
-                        fontFamily: '"Jost", sans-serif',
-                        fontSize: '0.75rem',
-                        letterSpacing: '0.15em',
-                        textTransform: 'uppercase',
-                        color: '#1a1a1a',
-                        background: 'none',
-                        border: 'none',
-                        cursor: 'pointer',
-                        fontWeight: activeRegion === r.code ? 700 : 400,
-                      }}
+                      className={`block w-full text-left px-4 py-2 font-body text-xs tracking-wider uppercase text-text bg-none border-none cursor-pointer hover:bg-surface ${activeRegion === r.code ? 'font-bold' : 'font-normal'}`}
                     >
                       {r.label}
                     </button>
@@ -182,39 +112,19 @@ const Navbar = () => {
           </div>
 
           {/* CENTER — desktop nav */}
-          <nav style={{ flex: 2, display: 'flex', justifyContent: 'center', height: '100%' }}
-            className="desktop-nav"
-          >
-            <ul style={{
-              display: 'flex',
-              width: 'max-content',
-              alignItems: 'center',
-              gap: '2rem',
-              height: '100%',
-              listStyle: 'none',
-              margin: 0,
-              padding: 0,
-            }}>
+          <nav className="flex-[2] flex justify-center h-full desktop-nav">
+            <ul className="flex w-max items-center gap-8 h-full list-none m-0 p-0">
               {navLinks.map(link => (
                 <li
                   key={link.label}
-                  style={{ display: 'flex', alignItems: 'center' }}
+                  className="flex items-center"
                   onMouseEnter={() => link.megaMenu ? openMenu(link.label) : scheduleClose()}
                   onMouseLeave={scheduleClose}
                 >
                   <Link
                     to={link.href}
                     onClick={() => setActiveMenu(null)}
-                    className={`nav-link-underline${activeMenu === link.label ? ' active' : ''}`}
-                    style={{
-                      fontFamily: '"Jost", sans-serif',
-                      fontSize: '0.75rem',
-                      letterSpacing: '0.22em',
-                      textTransform: 'uppercase',
-                      color: link.highlight ? 'red' : textColor,
-                      fontWeight: link.highlight ? 'bold' : 'normal',
-                      transition: 'opacity 0.2s ease',
-                    }}
+                    className={`nav-link-underline${activeMenu === link.label ? ' active' : ''} font-body text-xs tracking-widest uppercase transition-opacity duration-200 ${link.highlight ? 'text-red-600 font-bold' : isTransparent ? 'text-white' : 'text-text'}`}
                   >
                     {link.label}
                   </Link>
@@ -224,59 +134,47 @@ const Navbar = () => {
           </nav>
 
           {/* RIGHT */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', flex: 1, justifyContent: 'flex-end' }}>
-            <button onClick={openSearch} style={iconBtnStyle} aria-label="Search"
-              onMouseEnter={e => e.currentTarget.style.opacity = '0.5'}
-              onMouseLeave={e => e.currentTarget.style.opacity = '1'}
+          <div className="flex items-center gap-1 flex-1 justify-end">
+            <button
+              onClick={openSearch}
+              className={`bg-none border-none cursor-pointer p-2 flex items-center opacity-100 transition-opacity duration-200 hover:opacity-50 ${isTransparent ? 'text-white' : 'text-text'}`}
+              aria-label="Search"
             >
               <FiSearch size={23} strokeWidth={1.5} />
             </button>
 
-            <Link to="/account" style={{ ...iconBtnStyle, display: 'flex' }} aria-label="Account"
-              className="desktop-only"
-              onMouseEnter={e => e.currentTarget.style.opacity = '0.5'}
-              onMouseLeave={e => e.currentTarget.style.opacity = '1'}
+            <Link
+              to="/"
+              className={`desktop-only bg-none border-none cursor-pointer p-2 flex items-center opacity-100 transition-opacity duration-200 hover:opacity-50 ${isTransparent ? 'text-white' : 'text-text'}`}
+              aria-label="Account"
             >
               <FiUser size={23} strokeWidth={1.5} />
             </Link>
 
-            <Link to="/wishlist" style={{ ...iconBtnStyle, display: 'flex' }} aria-label="Wishlist"
-              className="desktop-only"
-              onMouseEnter={e => e.currentTarget.style.opacity = '0.5'}
-              onMouseLeave={e => e.currentTarget.style.opacity = '1'}
+            <Link
+              to="/wishlist"
+              className={`desktop-only bg-none border-none cursor-pointer p-2 flex items-center opacity-100 transition-opacity duration-200 hover:opacity-50 ${isTransparent ? 'text-white' : 'text-text'}`}
+              aria-label="Wishlist"
             >
-              <span style={{ position: 'relative', display: 'inline-flex' }}>
+              <span className="relative inline-flex">
                 <FiHeart size={23} strokeWidth={1.5} />
                 {wishlistCount > 0 && (
-                  <span style={{
-                    position: 'absolute', top: '-4px', right: '-4px',
-                    width: '16px', height: '16px', borderRadius: '50%',
-                    background: '#1a1a1a', color: '#fff',
-                    fontSize: '10px', fontWeight: 700,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    lineHeight: 1,
-                  }}>
+                  <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-text text-white text-[10px] font-bold flex items-center justify-center leading-none">
                     {wishlistCount}
                   </span>
                 )}
               </span>
             </Link>
 
-            <button onClick={toggleCart} style={iconBtnStyle} aria-label="Cart"
-              onMouseEnter={e => e.currentTarget.style.opacity = '0.5'}
-              onMouseLeave={e => e.currentTarget.style.opacity = '1'}
+            <button
+              onClick={toggleCart}
+              className={`bg-none border-none cursor-pointer p-2 flex items-center opacity-100 transition-opacity duration-200 hover:opacity-50 ${isTransparent ? 'text-white' : 'text-text'}`}
+              aria-label="Cart"
             >
-              <span style={{ position: 'relative', display: 'inline-flex' }}>
+              <span className="relative inline-flex">
                 <FiShoppingBag size={23} strokeWidth={1.5} />
                 {itemCount > 0 && (
-                  <span style={{
-                    position: 'absolute', top: '-4px', right: '-4px',
-                    width: '16px', height: '16px', borderRadius: '50%',
-                    background: '#1a1a1a', color: '#fff',
-                    fontSize: '10px', fontWeight: 700,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    lineHeight: 1,
-                  }}>
+                  <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-text text-white text-[10px] font-bold flex items-center justify-center leading-none">
                     {itemCount}
                   </span>
                 )}
@@ -285,9 +183,8 @@ const Navbar = () => {
 
             {/* Hamburger - mobile only */}
             <button
-              className="mobile-only"
+              className={`mobile-only bg-none border-none cursor-pointer p-2 flex items-center ${isTransparent ? 'text-white' : 'text-text'}`}
               onClick={isMobileMenuOpen ? closeMobileMenu : openMobileMenu}
-              style={iconBtnStyle}
               aria-label="Menu"
             >
               {isMobileMenuOpen ? <FiX size={20} strokeWidth={1.5} /> : <FiMenu size={20} strokeWidth={1.5} />}
@@ -295,7 +192,7 @@ const Navbar = () => {
           </div>
         </div>
 
-        {/* Mega menu — rendered at header level so it spans full viewport width */}
+        {/* Mega menu */}
         {activeMenu && (() => {
           const link = navLinks.find(l => l.label === activeMenu);
           return link?.megaMenu ? (
@@ -314,13 +211,8 @@ const Navbar = () => {
 
         {activeMenu && (
           <div
-            style={{
-              position: 'fixed',
-              inset: 0,
-              top: 'calc(var(--announcement-h) + var(--navbar-h))',
-              zIndex: -1,
-              backdropFilter: 'blur(4px)',
-            }}
+            className="fixed inset-0 z-[-1] backdrop-blur-sm"
+            style={{ top: 'calc(var(--announcement-h) + var(--navbar-h))' }}
             onMouseEnter={scheduleClose}
           />
         )}

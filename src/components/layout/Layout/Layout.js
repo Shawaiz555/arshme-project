@@ -5,7 +5,7 @@ import CartDrawer from '../CartDrawer';
 import SearchModal from '../../ui/SearchModal';
 
 const Layout = ({ children }) => (
-  <div style={{ minHeight: '100vh' }}>
+  <div className="min-h-screen">
     <AnnouncementBar />
     <Navbar />
     <main>{children}</main>

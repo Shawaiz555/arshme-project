@@ -35,16 +35,11 @@ const ProductCard = ({ product }) => {
   };
 
   return (
-    <article style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+    <article className="flex flex-col gap-3">
       <Link
         to={`/products/${product.slug}`}
-        style={{
-          position: 'relative',
-          display: 'block',
-          aspectRatio: '3/4',
-          backgroundColor: '#f8f7f5',
-          overflow: 'hidden',
-        }}
+        className="relative block bg-surface overflow-hidden"
+        style={{ aspectRatio: '3/4' }}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
       >
@@ -65,23 +60,9 @@ const ProductCard = ({ product }) => {
 
         {/* Sale badge */}
         {product.badge === 'Sale' && discount && (
-          <div style={{
-            position: 'absolute',
-            top: '0.75rem',
-            left: '0.75rem',
-            width: '54px',
-            height: '54px',
-            borderRadius: '50%',
-            background: '#000',
-            color: '#fff',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 1,
-          }}>
-            <span style={{ fontSize: '11px', fontWeight: 700, lineHeight: 1 }}>{discount}%</span>
-            <span style={{ fontSize: '9px', letterSpacing: '0.1em', lineHeight: 1 }}>OFF</span>
+          <div className="absolute top-3 left-3 w-[72px] h-[30px] rounded-lg bg-black text-white flex flex-row gap-2 items-center justify-center z-[1]">
+            <span className="text-[11px] font-bold leading-none">{discount}%</span>
+            <span className="text-[9px] tracking-[0.1em] leading-none">OFF</span>
           </div>
         )}
 
@@ -89,26 +70,7 @@ const ProductCard = ({ product }) => {
         <button
           onClick={handleWishlist}
           aria-label="Add to wishlist"
-          style={{
-            position: 'absolute',
-            top: '0.75rem',
-            right: '0.75rem',
-            width: '36px',
-            height: '36px',
-            borderRadius: '50%',
-            background: wishlisted ? '#c41e3a' : '#fff',
-            color: wishlisted ? '#fff' : '#1a1a1a',
-            border: 'none',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            boxShadow: '0 1px 4px rgba(0,0,0,0.1)',
-            transition: 'transform 0.2s ease',
-            zIndex: 1,
-          }}
-          onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.12)'}
-          onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
+          className={`absolute top-3 right-3 w-9 h-9 rounded-full border-none cursor-pointer flex items-center justify-center shadow-[0_1px_4px_rgba(0,0,0,0.1)] transition-transform duration-200 z-[1] hover:scale-110 ${wishlisted ? 'bg-sale text-white' : 'bg-white text-text'}`}
         >
           <FiHeart size={16} fill={wishlisted ? 'currentColor' : 'none'} />
         </button>
@@ -117,61 +79,31 @@ const ProductCard = ({ product }) => {
         <button
           onClick={handleQuickAdd}
           aria-label="Quick add to bag"
-          style={{
-            position: 'absolute',
-            bottom: '0.75rem',
-            left: '0.75rem',
-            width: '36px',
-            height: '36px',
-            borderRadius: '50%',
-            background: '#fff',
-            color: '#1a1a1a',
-            border: 'none',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            boxShadow: '0 1px 4px rgba(0,0,0,0.1)',
-            transition: 'transform 0.2s ease',
-            zIndex: 1,
-          }}
-          onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.12)'}
-          onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
+          className="absolute bottom-3 left-3 w-9 h-9 rounded-full bg-white text-text border-none cursor-pointer flex items-center justify-center shadow-[0_1px_4px_rgba(0,0,0,0.1)] transition-transform duration-200 z-[1] hover:scale-110"
         >
           <FiShoppingBag size={16} />
         </button>
       </Link>
 
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.375rem' }}>
+      <div className="flex flex-col items-center gap-1.5">
         <Link
           to={`/products/${product.slug}`}
-          style={{
-            fontFamily: '"Cormorant Garamond", Georgia, serif',
-            fontSize: '15px',
-            fontWeight: 400,
-            letterSpacing: '0.15em',
-            textTransform: 'uppercase',
-            textAlign: 'center',
-            color: '#1a1a1a',
-            transition: 'opacity 0.2s',
-          }}
-          onMouseEnter={e => e.currentTarget.style.opacity = '0.6'}
-          onMouseLeave={e => e.currentTarget.style.opacity = '1'}
+          className="font-heading text-[15px] font-normal tracking-[0.15em] uppercase text-center text-text transition-opacity duration-200 hover:opacity-60"
         >
           {product.name}
         </Link>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+        <div className="flex items-center gap-3">
           {originalPrice ? (
             <>
-              <span style={{ fontSize: '0.875rem', color: '#c41e3a', fontWeight: 500 }}>
+              <span className="text-sm text-sale font-medium">
                 £{productPrice.toFixed(2)}
               </span>
-              <s style={{ fontSize: '0.875rem', color: '#888888' }}>
+              <s className="text-sm text-text-muted">
                 £{originalPrice.toFixed(2)}
               </s>
             </>
           ) : (
-            <span style={{ fontSize: '0.875rem', color: '#1a1a1a' }}>
+            <span className="text-sm text-text">
               £{productPrice.toFixed(2)}
             </span>
           )}

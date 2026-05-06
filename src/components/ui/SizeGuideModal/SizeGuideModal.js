@@ -17,90 +17,56 @@ const SizeGuideModal = () => {
 
   return (
     <div
-      className="modal-overlay"
+      className="modal-overlay fixed inset-0 bg-black/50 z-[10000] flex items-center justify-center p-4"
       onClick={closeSizeGuide}
-      style={{
-        position: 'fixed', inset: 0,
-        background: 'rgba(0,0,0,0.5)',
-        zIndex: 10000,
-        display: 'flex', alignItems: 'center',
-        justifyContent: 'center', padding: '1rem',
-      }}
     >
       <div
-        className="modal-scale"
+        className="modal-scale bg-white w-full max-w-[680px] max-h-[88vh] flex flex-col shadow-lg"
         onClick={e => e.stopPropagation()}
-        style={{
-          backgroundColor: '#fff', width: '100%',
-          maxWidth: '680px', maxHeight: '88vh',
-          display: 'flex', flexDirection: 'column',
-          boxShadow: '0 8px 40px rgba(0,0,0,0.15)',
-        }}
       >
         {/* Header */}
-        <div style={{
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          padding: '1.25rem 1.5rem',
-          borderBottom: '1px solid #e5e5e5', flexShrink: 0,
-        }}>
-          <h2 style={{
-            fontFamily: '"Cormorant Garamond", Georgia, serif',
-            fontSize: '1.25rem', fontWeight: 300,
-            letterSpacing: '0.1em', color: '#1a1a1a',
-          }}>Size Guide</h2>
+        <div className="flex items-center justify-between px-6 py-5 border-b border-border shrink-0">
+          <h2 className="font-heading text-lg font-light tracking-[0.1em] text-text">Size Guide</h2>
           <button
             onClick={closeSizeGuide}
             aria-label="Close"
-            style={{
-              background: 'none', border: 'none', cursor: 'pointer',
-              padding: '0.25rem', color: '#1a1a1a',
-              display: 'flex', alignItems: 'center',
-              transition: 'opacity 0.2s',
-            }}
-            onMouseEnter={e => e.currentTarget.style.opacity = '0.5'}
-            onMouseLeave={e => e.currentTarget.style.opacity = '1'}
+            className="bg-none border-none cursor-pointer p-1 text-text flex items-center transition-opacity duration-200 hover:opacity-50"
           >
             <FiX size={20} strokeWidth={1.5} />
           </button>
         </div>
 
         {/* Body */}
-        <div style={{ overflowY: 'auto', padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-          <p style={{
-            fontFamily: '"Jost", sans-serif', fontSize: '0.875rem',
-            color: '#888888', lineHeight: 1.6,
-          }}>
+        <div className="overflow-y-auto p-6 flex flex-col gap-6">
+          <p className="font-body text-sm text-text-muted leading-relaxed">
             All measurements are in centimetres. We recommend measuring over underwear.
           </p>
 
           {/* Table */}
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', minWidth: '420px', borderCollapse: 'collapse' }}>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[420px] border-collapse">
               <thead>
-                <tr style={{ borderBottom: '1px solid #e5e5e5' }}>
+                <tr className="border-b border-border">
                   {['Size', 'UK', 'Chest', 'Waist', 'Hips', 'Length'].map(h => (
-                    <th key={h} style={{
-                      textAlign: 'left',
-                      fontFamily: '"Jost", sans-serif', fontSize: '0.6875rem',
-                      letterSpacing: '0.22em', textTransform: 'uppercase',
-                      color: '#888888', paddingBottom: '0.75rem',
-                      paddingRight: '1rem', fontWeight: 500,
-                    }}>{h}</th>
+                    <th
+                      key={h}
+                      className="text-left font-body text-[0.6875rem] tracking-widest uppercase text-text-muted pb-3 pr-4 font-medium"
+                    >{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {sizeData.map((row, i) => (
-                  <tr key={row.size} style={{
-                    borderBottom: '1px solid #f0f0f0',
-                    backgroundColor: i % 2 === 0 ? '#fff' : '#fafafa',
-                  }}>
-                    <td style={{ padding: '0.75rem 1rem 0.75rem 0', fontFamily: '"Jost", sans-serif', fontSize: '0.875rem', fontWeight: 500, color: '#1a1a1a' }}>{row.size}</td>
-                    <td style={{ padding: '0.75rem 1rem 0.75rem 0', fontFamily: '"Jost", sans-serif', fontSize: '0.875rem', color: '#555555' }}>{row.uk}</td>
-                    <td style={{ padding: '0.75rem 1rem 0.75rem 0', fontFamily: '"Jost", sans-serif', fontSize: '0.875rem', color: '#555555' }}>{row.chest}</td>
-                    <td style={{ padding: '0.75rem 1rem 0.75rem 0', fontFamily: '"Jost", sans-serif', fontSize: '0.875rem', color: '#555555' }}>{row.waist}</td>
-                    <td style={{ padding: '0.75rem 1rem 0.75rem 0', fontFamily: '"Jost", sans-serif', fontSize: '0.875rem', color: '#555555' }}>{row.hips}</td>
-                    <td style={{ padding: '0.75rem 0 0.75rem 0', fontFamily: '"Jost", sans-serif', fontSize: '0.875rem', color: '#555555' }}>{row.length}</td>
+                  <tr
+                    key={row.size}
+                    className={`border-b border-[#f0f0f0] ${i % 2 === 0 ? 'bg-white' : 'bg-[#fafafa]'}`}
+                  >
+                    <td className="py-3 pr-4 font-body text-sm font-medium text-text">{row.size}</td>
+                    <td className="py-3 pr-4 font-body text-sm text-text-mid">{row.uk}</td>
+                    <td className="py-3 pr-4 font-body text-sm text-text-mid">{row.chest}</td>
+                    <td className="py-3 pr-4 font-body text-sm text-text-mid">{row.waist}</td>
+                    <td className="py-3 pr-4 font-body text-sm text-text-mid">{row.hips}</td>
+                    <td className="py-3 font-body text-sm text-text-mid">{row.length}</td>
                   </tr>
                 ))}
               </tbody>
@@ -108,27 +74,17 @@ const SizeGuideModal = () => {
           </div>
 
           {/* Tips */}
-          <div style={{
-            backgroundColor: '#f4f1ee',
-            border: '1px solid #e5e5e5',
-            padding: '1.25rem',
-            display: 'flex', flexDirection: 'column', gap: '0.75rem',
-          }}>
-            <h3 style={{
-              fontFamily: '"Jost", sans-serif', fontSize: '0.875rem',
-              fontWeight: 500, letterSpacing: '0.08em', color: '#1a1a1a',
-            }}>How to Measure</h3>
-            <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+          <div className="bg-surface-warm border border-border p-5 flex flex-col gap-3">
+            <h3 className="font-body text-sm font-medium tracking-wide text-text">How to Measure</h3>
+            <ul className="flex flex-col gap-2">
               {[
                 ['Chest', 'Measure around the fullest part of your chest.'],
                 ['Waist', 'Measure around your natural waistline.'],
                 ['Hips',  'Measure around the fullest part of your hips.'],
                 ['Length','Measured from shoulder to hem.'],
               ].map(([term, def]) => (
-                <li key={term} style={{
-                  fontFamily: '"Jost", sans-serif', fontSize: '0.875rem', color: '#555555',
-                }}>
-                  <strong style={{ fontWeight: 500, color: '#1a1a1a' }}>{term}:</strong> {def}
+                <li key={term} className="font-body text-sm text-text-mid">
+                  <strong className="font-medium text-text">{term}:</strong> {def}
                 </li>
               ))}
             </ul>

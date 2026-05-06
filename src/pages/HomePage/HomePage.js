@@ -15,7 +15,7 @@ const HomePage = () => (
     <PromotionBanner
       title="Occasion Ready"
       subtitle="Dresses for upcoming weddings, evenings, and everything in between"
-      image="/assets/images/ClothingHero2.jpg"
+      image="/assets/images/Hero1.jpg"
       ctaLink="/products"
       contentPosition="left"
     />
@@ -29,7 +29,7 @@ const HomePage = () => (
     <PromotionBanner
       title="Spring Maxis"
       subtitle="Get ready for spring getaways with flowing silhouettes, breathable fabrics, and coverage you can rely on"
-      image="/assets/images/ClothingHero1.jpg"
+      image="/assets/images/Hero2.jpg"
       ctaLink="/products"
       contentPosition="center"
     />
@@ -39,7 +39,7 @@ const HomePage = () => (
     <PromotionBanner
       title="New Print Dresses"
       subtitle="Hand-sketched prints crafted in our signature premium fabrics"
-      image="/assets/images/ClothingHero3.jpg"
+      image="/assets/images/Hero3.jpg"
       ctaLink="/products"
       contentPosition="right"
     />

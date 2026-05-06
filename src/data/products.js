@@ -5,36 +5,36 @@
 
 const IMG = {
   // Chinar Abaya — woman in long black elegant dress, editorial
-  abaya_black_1: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=700&q=85',
-  abaya_black_2: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700&q=85',
+  abaya_black_1: '/assets/images/Abaya1.png',
+  abaya_black_2: '/assets/images/Abaya2.png',
 
   // Massai Maxi Dress — woman in long flowing maxi dress outdoors
-  dress_maxi_1: 'https://images.unsplash.com/photo-1502716119720-b23a93e5fe1b?w=700&q=85',
-  dress_maxi_2: 'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=700&q=85',
+  dress_maxi_1: '/assets/images/Abaya3.png',
+  dress_maxi_2: '/assets/images/Abaya4.png',
 
   // Sakura Open Abaya — woman in open-front long kimono/duster
-  abaya_open_1: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=700&q=85',
-  abaya_open_2: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=700&q=85',
+  abaya_open_1: '/assets/images/Abaya5.png',
+  abaya_open_2: '/assets/images/Abaya6.png',
 
   // Occasion Maxi Dress — woman in elegant formal evening gown
-  dress_occ_1: 'https://images.unsplash.com/photo-1566206091558-7f218b696731?w=700&q=85',
-  dress_occ_2: 'https://images.unsplash.com/photo-1551803091-e20673f15770?w=700&q=85',
+  dress_occ_1: '/assets/images/Abaya7.png',
+  dress_occ_2: '/assets/images/Abaya8.png',
 
   // Linen Open Abaya — woman in neutral cream/beige long dress
-  abaya_linen_1: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=700&q=85',
-  abaya_linen_2: 'https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=700&q=85',
+  abaya_linen_1: '/assets/images/Abaya1.png',
+  abaya_linen_2: '/assets/images/Abaya2.png',
 
   // Georgette Occasion Dress — woman in flowing chiffon formal dress
-  dress_flowy_1: 'https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=700&q=85',
-  dress_flowy_2: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=700&q=85',
+  dress_flowy_1: '/assets/images/Abaya3.png',
+  dress_flowy_2: '/assets/images/Abaya4.png',
 
   // Embroidered Nida Abaya — woman in embroidered long dark dress
-  abaya_emb_1: 'https://images.unsplash.com/photo-1568252542512-9fe8fe9c87bb?w=700&q=85',
-  abaya_emb_2: 'https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=700&q=85',
+  abaya_emb_1: '/assets/images/Abaya4.png',
+  abaya_emb_2: '/assets/images/Abaya6.png',
 
   // Wrap Maxi Dress — woman in wrap-style long dress, fashion shoot
-  dress_wrap_1: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=700&q=85',
-  dress_wrap_2: 'https://images.unsplash.com/photo-1475180098004-ca77a66827be?w=700&q=85',
+  dress_wrap_1: '/assets/images/Abaya7.png',
+  dress_wrap_2: '/assets/images/Abaya8.png',
 };
 
 export const products = [

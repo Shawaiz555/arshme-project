@@ -11,123 +11,88 @@ const CartDrawer = () => {
 
   return (
     <div
-      className="modal-overlay"
+      className="modal-overlay fixed inset-0 bg-black/45 z-[1000]"
       onClick={closeCart}
-      style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000 }}
     >
       <div
-        className="cart-drawer"
+        className="cart-drawer absolute top-0 right-0 h-full w-full max-w-[400px] bg-white flex flex-col shadow-[-4px_0_24px_rgba(0,0,0,0.12)]"
         onClick={e => e.stopPropagation()}
-        style={{
-          position: 'absolute', top: 0, right: 0, height: '100%',
-          width: '100%', maxWidth: '400px',
-          backgroundColor: '#fff', display: 'flex', flexDirection: 'column',
-          boxShadow: '-4px 0 24px rgba(0,0,0,0.12)',
-        }}
       >
         {/* Header */}
-        <div style={{
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          padding: '1.25rem 1.5rem', borderBottom: '1px solid #e5e5e5', flexShrink: 0,
-        }}>
-          <h2 style={{
-            fontFamily: '"Jost", sans-serif', fontSize: '0.75rem',
-            fontWeight: 500, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#1a1a1a',
-          }}>
+        <div className="flex items-center justify-between px-6 py-5 border-b border-border shrink-0">
+          <h2 className="font-body text-xs font-medium tracking-widest uppercase text-text">
             Your Bag ({items.length})
           </h2>
-          <button onClick={closeCart} aria-label="Close" style={{
-            background: 'none', border: 'none', cursor: 'pointer',
-            padding: '0.25rem', color: '#1a1a1a', display: 'flex', alignItems: 'center',
-          }}>
+          <button
+            onClick={closeCart}
+            aria-label="Close"
+            className="bg-none border-none cursor-pointer p-1 text-text flex items-center"
+          >
             <FiX size={18} strokeWidth={1.5} />
           </button>
         </div>
 
         {items.length === 0 ? (
-          <div style={{
-            flex: 1, display: 'flex', flexDirection: 'column',
-            alignItems: 'center', justifyContent: 'center', gap: '1rem',
-            padding: '1.5rem', color: '#888888',
-          }}>
+          <div className="flex-1 flex flex-col items-center justify-center gap-4 p-6 text-text-muted">
             <FiShoppingBag size={40} strokeWidth={1} />
-            <p style={{ fontFamily: '"Jost", sans-serif', fontSize: '0.875rem', letterSpacing: '0.08em' }}>
-              Your bag is empty
-            </p>
-            <button onClick={closeCart} style={{
-              fontFamily: '"Jost", sans-serif', fontSize: '0.75rem',
-              letterSpacing: '0.22em', textTransform: 'uppercase',
-              background: 'none', border: 'none', cursor: 'pointer',
-              color: '#1a1a1a', textDecoration: 'underline', textUnderlineOffset: '3px',
-            }}>
+            <p className="font-body text-sm tracking-wide">Your bag is empty</p>
+            <button
+              onClick={closeCart}
+              className="font-body text-xs tracking-widest uppercase bg-none border-none cursor-pointer text-text underline underline-offset-[3px]"
+            >
               Continue Shopping
             </button>
           </div>
         ) : (
           <>
             {/* Items */}
-            <div style={{
-              flex: 1, overflowY: 'auto', padding: '1rem 1.5rem',
-              display: 'flex', flexDirection: 'column', gap: '1.25rem',
-            }}>
+            <div className="flex-1 overflow-y-auto px-6 py-4 flex flex-col gap-5">
               {items.map(item => (
-                <div key={`${item.id}-${item.selectedSize}`} style={{
-                  display: 'grid', gridTemplateColumns: '72px 1fr', gap: '1rem',
-                }}>
-                  <div style={{ aspectRatio: '3/4', backgroundColor: '#f8f7f5', overflow: 'hidden' }}>
-                    <img src={item.images[0]} alt={item.name}
-                      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                <div key={`${item.id}-${item.selectedSize}`} className="grid grid-cols-[72px_1fr] gap-4">
+                  <div className="bg-surface overflow-hidden" style={{ aspectRatio: '3/4' }}>
+                    <img
+                      src={item.images[0]}
+                      alt={item.name}
+                      className="w-full h-full object-cover block"
+                    />
                   </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.375rem', minWidth: 0 }}>
-                    <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '0.5rem' }}>
-                      <p style={{
-                        fontFamily: '"Jost", sans-serif', fontSize: '0.875rem',
-                        fontWeight: 500, lineHeight: 1.3, color: '#1a1a1a',
-                        overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
-                      }}>
+                  <div className="flex flex-col gap-1.5 min-w-0">
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="font-body text-sm font-medium leading-snug text-text overflow-hidden text-ellipsis whitespace-nowrap">
                         {item.name}
                       </p>
-                      <button onClick={() => removeItem(item.id, item.selectedSize)} style={{
-                        background: 'none', border: 'none', cursor: 'pointer',
-                        color: '#888888', padding: '0.125rem', flexShrink: 0,
-                        display: 'flex', alignItems: 'center',
-                      }}>
+                      <button
+                        onClick={() => removeItem(item.id, item.selectedSize)}
+                        className="bg-none border-none cursor-pointer text-text-muted p-0.5 shrink-0 flex items-center"
+                      >
                         <FiTrash2 size={13} />
                       </button>
                     </div>
-                    <p style={{ fontFamily: '"Jost", sans-serif', fontSize: '0.75rem', color: '#888888', letterSpacing: '0.08em' }}>
+                    <p className="font-body text-xs text-text-muted tracking-wide">
                       Size: {item.selectedSize}
                     </p>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 'auto' }}>
+                    <div className="flex items-center justify-between mt-auto">
                       {/* Qty */}
-                      <div style={{ display: 'flex', alignItems: 'center', border: '1px solid #e5e5e5', height: '32px' }}>
+                      <div className="flex items-center border border-border h-8">
                         <button
                           onClick={() => item.quantity > 1
                             ? updateQuantity(item.id, item.selectedSize, item.quantity - 1)
                             : removeItem(item.id, item.selectedSize)}
-                          style={{
-                            width: '32px', height: '100%', display: 'flex', alignItems: 'center',
-                            justifyContent: 'center', background: 'none', border: 'none',
-                            cursor: 'pointer', color: '#1a1a1a',
-                          }}
+                          className="w-8 h-full flex items-center justify-center bg-none border-none cursor-pointer text-text"
                         >
                           <FiMinus size={11} />
                         </button>
-                        <span style={{ padding: '0 0.75rem', fontFamily: '"Jost", sans-serif', fontSize: '0.875rem', color: '#1a1a1a' }}>
+                        <span className="px-3 font-body text-sm text-text">
                           {item.quantity}
                         </span>
                         <button
                           onClick={() => updateQuantity(item.id, item.selectedSize, item.quantity + 1)}
-                          style={{
-                            width: '32px', height: '100%', display: 'flex', alignItems: 'center',
-                            justifyContent: 'center', background: 'none', border: 'none',
-                            cursor: 'pointer', color: '#1a1a1a',
-                          }}
+                          className="w-8 h-full flex items-center justify-center bg-none border-none cursor-pointer text-text"
                         >
                           <FiPlus size={11} />
                         </button>
                       </div>
-                      <span style={{ fontFamily: '"Jost", sans-serif', fontSize: '0.875rem', fontWeight: 500, color: '#1a1a1a' }}>
+                      <span className="font-body text-sm font-medium text-text">
                         £{(item.price * item.quantity).toFixed(2)}
                       </span>
                     </div>
@@ -137,45 +102,24 @@ const CartDrawer = () => {
             </div>
 
             {/* Footer */}
-            <div style={{
-              padding: '1.25rem 1.5rem', borderTop: '1px solid #e5e5e5',
-              display: 'flex', flexDirection: 'column', gap: '0.75rem', flexShrink: 0,
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <span style={{ fontFamily: '"Jost", sans-serif', fontSize: '0.875rem', fontWeight: 500, color: '#1a1a1a' }}>
-                  Subtotal
-                </span>
-                <span style={{ fontFamily: '"Jost", sans-serif', fontSize: '0.875rem', fontWeight: 500, color: '#1a1a1a' }}>
-                  £{subtotal.toFixed(2)}
-                </span>
+            <div className="px-6 py-5 border-t border-border flex flex-col gap-3 shrink-0">
+              <div className="flex items-center justify-between">
+                <span className="font-body text-sm font-medium text-text">Subtotal</span>
+                <span className="font-body text-sm font-medium text-text">£{subtotal.toFixed(2)}</span>
               </div>
-              <p style={{ fontFamily: '"Jost", sans-serif', fontSize: '0.75rem', color: '#888888', letterSpacing: '0.08em' }}>
+              <p className="font-body text-xs text-text-muted tracking-wide">
                 Shipping calculated at checkout
               </p>
               <Link
                 to="/checkout"
                 onClick={closeCart}
-                style={{
-                  display: 'block', width: '100%', textAlign: 'center',
-                  backgroundColor: '#000', color: '#fff',
-                  fontFamily: '"Jost", sans-serif', fontSize: '0.75rem',
-                  letterSpacing: '0.22em', textTransform: 'uppercase',
-                  padding: '1rem', transition: 'background 0.2s ease',
-                }}
-                onMouseEnter={e => e.currentTarget.style.backgroundColor = '#333'}
-                onMouseLeave={e => e.currentTarget.style.backgroundColor = '#000'}
+                className="block w-full text-center bg-black text-white font-body text-xs tracking-widest uppercase py-4 transition-colors duration-200 hover:bg-[#333]"
               >
                 Checkout
               </Link>
               <button
                 onClick={closeCart}
-                style={{
-                  fontFamily: '"Jost", sans-serif', fontSize: '0.75rem',
-                  letterSpacing: '0.22em', textTransform: 'uppercase',
-                  background: 'none', border: 'none', cursor: 'pointer',
-                  color: '#1a1a1a', textAlign: 'center',
-                  textDecoration: 'underline', textUnderlineOffset: '3px', padding: '0.25rem 0',
-                }}
+                className="font-body text-xs tracking-widest uppercase bg-none border-none cursor-pointer text-text text-center underline underline-offset-[3px] py-1"
               >
                 Continue Shopping
               </button>

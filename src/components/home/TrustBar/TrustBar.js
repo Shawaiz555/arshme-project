@@ -11,40 +11,15 @@ const items = [
 ];
 
 const TrustBar = () => (
-  <section style={{
-    padding: '5rem clamp(1rem, 4vw, 2rem)',
-    maxWidth: '1440px',
-    margin: '0 auto',
-  }}>
-    <h2 style={{
-      fontFamily: '"Jost", sans-serif',
-      fontSize: '1.5rem',
-      fontWeight: 600,
-      letterSpacing: '0.22em',
-      textTransform: 'uppercase',
-      textAlign: 'center',
-      marginBottom: '2.5rem',
-      color: '#1a1a1a',
-    }}>
+  <section className="py-20 px-[clamp(1rem,4vw,2rem)] max-w-site mx-auto">
+    <h2 className="font-body text-xl font-semi tracking-widest uppercase text-center mb-10 text-text">
       HOW WE DO IT
     </h2>
-    <div className="trust-grid" style={{ gap: '2rem' }}>
+    <div className="trust-grid gap-8">
       {items.map(({ Icon, label }) => (
-        <div key={label} style={{
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          gap: '1rem',
-          textAlign: 'center',
-        }}>
+        <div key={label} className="flex flex-col items-center gap-4 text-center">
           <Icon size={42} strokeWidth={1.2} />
-          <span style={{
-            fontFamily: '"Jost", sans-serif',
-            fontSize: '0.75rem',
-            letterSpacing: '0.22em',
-            textTransform: 'uppercase',
-            color: '#1a1a1a',
-          }}>
+          <span className="font-body text-xs tracking-widest uppercase text-text">
             {label}
           </span>
         </div>

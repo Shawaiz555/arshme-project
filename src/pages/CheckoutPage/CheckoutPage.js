@@ -16,7 +16,7 @@ const CheckoutPage = () => {
   const { items, subtotal, clearCart } = useCart();
   const navigate = useNavigate();
 
-  const [step, setStep] = useState(1); // 1=contact+address, 2=shipping, 3=payment
+  const [step, setStep] = useState(1);
   const [form, setForm] = useState({
     email: '', phone: '',
     firstName: '', lastName: '',
@@ -83,142 +83,92 @@ const CheckoutPage = () => {
   /* ── Confirmation Screen ── */
   if (submitted) {
     return (
-      <div style={{
-        minHeight: '100vh', backgroundColor: '#faf9f7',
-        display: 'flex', flexDirection: 'column', alignItems: 'center',
-        justifyContent: 'center', gap: '0',
-        paddingTop: 'calc(var(--announcement-h) + var(--navbar-h))',
-      }}>
-        <div style={{
-          maxWidth: '480px', width: '100%', margin: '0 auto',
-          padding: '3rem 2rem', textAlign: 'center',
-        }}>
+      <div
+        className="min-h-screen bg-[#faf9f7] flex flex-col items-center justify-center gap-0"
+        style={{ paddingTop: 'calc(var(--announcement-h) + var(--navbar-h))' }}
+      >
+        <div className="max-w-[480px] w-full mx-auto px-8 py-12 text-center">
           {/* Animated check */}
-          <div style={{
-            width: '80px', height: '80px', borderRadius: '50%',
-            background: 'linear-gradient(135deg, #1a1a1a 0%, #444 100%)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            margin: '0 auto 2rem',
-            boxShadow: '0 8px 32px rgba(26,26,26,0.18)',
-          }}>
+          <div
+            className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-8"
+            style={{
+              background: 'linear-gradient(135deg, #1a1a1a 0%, #444 100%)',
+              boxShadow: '0 8px 32px rgba(26,26,26,0.18)',
+            }}
+          >
             <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <polyline points="20 6 9 17 4 12" />
             </svg>
           </div>
-          <p style={{
-            fontFamily: '"Jost", sans-serif', fontSize: '0.7rem',
-            letterSpacing: '0.3em', textTransform: 'uppercase',
-            color: '#888', marginBottom: '0.75rem',
-          }}>Order Confirmed</p>
-          <h1 style={{
-            fontFamily: '"Cormorant Garamond", Georgia, serif',
-            fontSize: 'clamp(2rem, 5vw, 2.75rem)', fontWeight: 300,
-            letterSpacing: '0.08em', color: '#1a1a1a',
-            marginBottom: '1.25rem', lineHeight: 1.2,
-          }}>Thank You,<br />{form.firstName || 'Dear Customer'}</h1>
-          <p style={{
-            fontFamily: '"Jost", sans-serif', fontSize: '0.875rem',
-            color: '#666', lineHeight: 1.8, marginBottom: '2.5rem',
-          }}>
+          <p className="font-body text-[0.7rem] tracking-[0.3em] uppercase text-text-muted mb-3">Order Confirmed</p>
+          <h1
+            className="font-heading font-light tracking-[0.08em] text-text mb-5 leading-snug"
+            style={{ fontSize: 'clamp(2rem, 5vw, 2.75rem)' }}
+          >
+            Thank You,<br />{form.firstName || 'Dear Customer'}
+          </h1>
+          <p className="font-body text-sm text-[#666] leading-[1.8] mb-10">
             Your order has been placed and a confirmation email has been sent to{' '}
-            <strong style={{ color: '#1a1a1a' }}>{form.email}</strong>.
+            <strong className="text-text">{form.email}</strong>.
             We'll notify you when your order ships.
           </p>
-          <div style={{
-            display: 'flex', gap: '0.75rem',
-            padding: '1.25rem',
-            backgroundColor: '#fff', border: '1px solid #e5e5e5',
-            marginBottom: '2rem',
-          }}>
+          <div className="flex gap-3 p-5 bg-white border border-border mb-8">
             {[
               { icon: FiTruck, text: 'Dispatched in 1–2 days' },
               { icon: FiRefreshCcw, text: '30-day free returns' },
             ].map(({ icon: Icon, text }) => (
-              <div key={text} style={{
-                flex: 1, display: 'flex', flexDirection: 'column',
-                alignItems: 'center', gap: '0.5rem', padding: '0.75rem',
-                borderRight: text === 'Dispatched in 1–2 days' ? '1px solid #e5e5e5' : 'none',
-              }}>
-                <Icon size={18} strokeWidth={1.5} style={{ color: '#888' }} />
-                <span style={{
-                  fontFamily: '"Jost", sans-serif', fontSize: '0.7rem',
-                  letterSpacing: '0.06em', color: '#666', textAlign: 'center',
-                }}>{text}</span>
+              <div
+                key={text}
+                className={`flex-1 flex flex-col items-center gap-2 p-3 ${text === 'Dispatched in 1–2 days' ? 'border-r border-border' : ''}`}
+              >
+                <Icon size={18} strokeWidth={1.5} className="text-text-muted" />
+                <span className="font-body text-[0.7rem] tracking-[0.06em] text-[#666] text-center">{text}</span>
               </div>
             ))}
           </div>
-          <p style={{
-            fontFamily: '"Jost", sans-serif', fontSize: '0.7rem',
-            color: '#aaa', letterSpacing: '0.08em',
-          }}>Redirecting you home…</p>
+          <p className="font-body text-[0.7rem] text-[#aaa] tracking-wide">Redirecting you home…</p>
         </div>
       </div>
     );
   }
 
-  /* ── Steps indicator labels ── */
   const STEPS = ['Details', 'Shipping', 'Payment'];
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#faf9f7' }}>
+    <div className="min-h-screen bg-[#faf9f7]">
 
       {/* ── Top bar ── */}
-      <div style={{
-        position: 'sticky', top: 0, zIndex: 50,
-        backgroundColor: '#fff',
-        borderBottom: '1px solid #ebebeb',
-        padding: 'calc(var(--announcement-h) + var(--navbar-h)) 0 0',
-      }}>
-        <div style={{
-          maxWidth: '100%', margin: '0 auto',
-          padding: '0 clamp(1rem, 4vw, 2.5rem)',
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          height: '64px',
-        }}>
-          <h1 style={{
-            fontFamily: '"Cormorant Garamond", Georgia, serif',
-            fontSize: '1.5rem', fontWeight: 300,
-            letterSpacing: '0.25em', textTransform: 'uppercase', color: '#1a1a1a',
-          }}>Checkout</h1>
+      <div
+        className="sticky top-0 z-50 bg-white border-b border-[#ebebeb]"
+        style={{ paddingTop: 'calc(var(--announcement-h) + var(--navbar-h))' }}
+      >
+        <div className="w-full mx-auto px-[clamp(1rem,4vw,2.5rem)] flex items-center justify-between h-16">
+          <h1 className="font-heading text-xl font-light tracking-[0.25em] uppercase text-text">Checkout</h1>
 
           {/* Step dots — desktop */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0' }} className="desktop-steps">
+          <div className="desktop-steps flex items-center gap-0">
             {STEPS.map((s, i) => {
               const n = i + 1;
               const done = step > n;
               const active = step === n;
               return (
-                <div key={s} style={{ display: 'flex', alignItems: 'center' }}>
-                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}>
-                    <div style={{
-                      width: '28px', height: '28px', borderRadius: '50%',
-                      backgroundColor: done || active ? '#1a1a1a' : 'transparent',
-                      border: `1.5px solid ${done || active ? '#1a1a1a' : '#ccc'}`,
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      transition: 'all 0.3s',
-                    }}>
+                <div key={s} className="flex items-center">
+                  <div className="flex flex-col items-center gap-1">
+                    <div
+                      className={`w-7 h-7 rounded-full flex items-center justify-center transition-all duration-300 ${done || active ? 'bg-text border-[1.5px] border-text' : 'bg-transparent border-[1.5px] border-[#ccc]'}`}
+                    >
                       {done
                         ? <FiCheck size={13} strokeWidth={2} color="#fff" />
-                        : <span style={{
-                          fontFamily: '"Jost", sans-serif', fontSize: '0.7rem',
-                          color: active ? '#fff' : '#aaa', fontWeight: 500,
-                        }}>{n}</span>
+                        : <span className={`font-body text-[0.7rem] font-medium ${active ? 'text-white' : 'text-[#aaa]'}`}>{n}</span>
                       }
                     </div>
-                    <span style={{
-                      fontFamily: '"Jost", sans-serif', fontSize: '0.6rem',
-                      letterSpacing: '0.15em', textTransform: 'uppercase',
-                      color: active ? '#1a1a1a' : done ? '#888' : '#bbb',
-                      fontWeight: active ? 600 : 400,
-                    }}>{s}</span>
+                    <span className={`font-body text-[0.6rem] tracking-wider uppercase ${active ? 'text-text font-semi' : done ? 'text-text-muted' : 'text-[#bbb]'}`}>{s}</span>
                   </div>
                   {i < STEPS.length - 1 && (
-                    <div style={{
-                      width: '48px', height: '1px', margin: '0 8px',
-                      marginBottom: '16px',
-                      backgroundColor: step > n ? '#1a1a1a' : '#e0e0e0',
-                      transition: 'background-color 0.3s',
-                    }} />
+                    <div
+                      className="w-12 h-px mx-2 mb-4 transition-colors duration-300"
+                      style={{ backgroundColor: step > n ? '#1a1a1a' : '#e0e0e0' }}
+                    />
                   )}
                 </div>
               );
@@ -230,48 +180,29 @@ const CheckoutPage = () => {
       {/* ── Main layout ── */}
       <form onSubmit={handleSubmit} noValidate>
 
-        {/* Mobile summary toggle — inside form so it shares state scope */}
+        {/* Mobile summary toggle */}
         <div
           onClick={() => setSummaryOpen(o => !o)}
-          className="mobile-summary-toggle"
-          style={{
-            display: 'none',
-            padding: '0.875rem clamp(1rem, 4vw, 2rem)',
-            borderBottom: '1px solid #e5e5e5',
-            backgroundColor: '#f5f3f0',
-            cursor: 'pointer', alignItems: 'center', justifyContent: 'space-between',
-          }}
+          className="mobile-summary-toggle hidden px-[clamp(1rem,4vw,2rem)] py-3.5 border-b border-border bg-[#f5f3f0] cursor-pointer items-center justify-between"
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span style={{
-              fontFamily: '"Jost", sans-serif', fontSize: '0.7rem',
-              letterSpacing: '0.18em', textTransform: 'uppercase', color: '#555',
-            }}>
+          <div className="flex items-center gap-2">
+            <span className="font-body text-[0.7rem] tracking-[0.18em] uppercase text-[#555]">
               {summaryOpen ? 'Hide summary' : 'Show order summary'}
             </span>
             {summaryOpen ? <FiChevronUp size={13} /> : <FiChevronDown size={13} />}
           </div>
-          <span style={{
-            fontFamily: '"Cormorant Garamond", Georgia, serif',
-            fontSize: '1.1rem', fontWeight: 400, color: '#1a1a1a',
-          }}>£{total.toFixed(2)}</span>
+          <span className="font-heading text-[1.1rem] font-normal text-text">£{total.toFixed(2)}</span>
         </div>
 
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: '1.1fr 0.9fr',
-          maxWidth: '100%', margin: '0 auto',
-          minHeight: 'calc(100vh - 64px)',
-          alignItems: 'start',
-        }}>
+        <div
+          className="grid w-full mx-auto min-h-[calc(100vh-64px)] items-start"
+          style={{ gridTemplateColumns: '1.1fr 0.9fr' }}
+        >
 
           {/* ══ LEFT: Form ══ */}
-          <div style={{
-            padding: 'clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 5vw, 3rem) 6rem',
-            borderRight: '1px solid #ebebeb',
-          }}>
+          <div className="px-[clamp(1.5rem,5vw,3rem)] py-[clamp(2rem,5vw,3.5rem)] pb-24 border-r border-[#ebebeb]">
 
-            {/* Step 1: Contact + Address */}
+            {/* Step 1 */}
             {step === 1 && (
               <>
                 <StepHeading number={1} title="Contact Information" />
@@ -286,7 +217,7 @@ const CheckoutPage = () => {
                 <SectionDivider label="Delivery Address" />
 
                 <FieldGroup>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.875rem' }}>
+                  <div className="grid grid-cols-2 gap-3.5">
                     <FloatInput label="First name" value={form.firstName}
                       onChange={v => set('firstName', v)} error={errors.firstName} />
                     <FloatInput label="Last name" value={form.lastName}
@@ -296,7 +227,7 @@ const CheckoutPage = () => {
                     onChange={v => set('address', v)} error={errors.address} />
                   <FloatInput label="Apartment, suite, etc. (optional)" value={form.address2}
                     onChange={v => set('address2', v)} />
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.875rem' }}>
+                  <div className="grid grid-cols-2 gap-3.5">
                     <FloatInput label="City" value={form.city}
                       onChange={v => set('city', v)} error={errors.city} />
                     <FloatInput label="Postcode" value={form.postcode}
@@ -311,12 +242,11 @@ const CheckoutPage = () => {
               </>
             )}
 
-            {/* Step 2: Shipping */}
+            {/* Step 2 */}
             {step === 2 && (
               <>
                 <StepHeading number={2} title="Shipping Method" />
 
-                {/* Completed info summary */}
                 <CompletedSummary
                   lines={[form.email, `${form.firstName} ${form.lastName}`, `${form.address}, ${form.city} ${form.postcode}`]}
                   onEdit={() => setStep(1)}
@@ -327,40 +257,23 @@ const CheckoutPage = () => {
                     const isFree = subtotal >= FREE_SHIPPING_THRESHOLD && m.id === 'standard';
                     const active = shipping === m.id;
                     return (
-                      <label key={m.id} style={{
-                        display: 'flex', alignItems: 'center', gap: '1rem',
-                        padding: '1.125rem 1.25rem',
-                        border: `1.5px solid ${active ? '#1a1a1a' : '#e0e0e0'}`,
-                        backgroundColor: active ? '#fcfbfa' : '#fff',
-                        cursor: 'pointer', transition: 'all 0.2s',
-                        borderRadius: '2px',
-                      }}>
+                      <label
+                        key={m.id}
+                        className={`flex items-center gap-4 px-5 py-[1.125rem] border-[1.5px] cursor-pointer transition-all duration-200 rounded-sm ${active ? 'border-text bg-[#fcfbfa]' : 'border-[#e0e0e0] bg-white'}`}
+                      >
                         {/* Custom radio */}
-                        <div style={{
-                          width: '18px', height: '18px', borderRadius: '50%', flexShrink: 0,
-                          border: `1.5px solid ${active ? '#1a1a1a' : '#ccc'}`,
-                          display: 'flex', alignItems: 'center', justifyContent: 'center',
-                          transition: 'all 0.2s',
-                        }}>
-                          {active && <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#1a1a1a' }} />}
+                        <div
+                          className={`w-[18px] h-[18px] rounded-full shrink-0 flex items-center justify-center transition-all duration-200 border-[1.5px] ${active ? 'border-text' : 'border-[#ccc]'}`}
+                        >
+                          {active && <div className="w-2 h-2 rounded-full bg-text" />}
                         </div>
                         <input type="radio" name="shipping" value={m.id} checked={active}
-                          onChange={() => setShipping(m.id)} style={{ display: 'none' }} />
-                        <div style={{ flex: 1 }}>
-                          <p style={{
-                            fontFamily: '"Jost", sans-serif', fontSize: '0.825rem',
-                            fontWeight: 500, color: '#1a1a1a', letterSpacing: '0.04em',
-                          }}>{m.label}</p>
-                          <p style={{
-                            fontFamily: '"Jost", sans-serif', fontSize: '0.75rem',
-                            color: '#999', letterSpacing: '0.04em', marginTop: '2px',
-                          }}>{m.detail}</p>
+                          onChange={() => setShipping(m.id)} className="hidden" />
+                        <div className="flex-1">
+                          <p className="font-body text-[0.825rem] font-medium text-text tracking-[0.04em]">{m.label}</p>
+                          <p className="font-body text-xs text-[#999] tracking-[0.04em] mt-0.5">{m.detail}</p>
                         </div>
-                        <span style={{
-                          fontFamily: '"Jost", sans-serif', fontSize: '0.875rem',
-                          fontWeight: isFree ? 600 : 500, color: isFree ? '#1a7a4a' : '#1a1a1a',
-                          letterSpacing: '0.04em',
-                        }}>
+                        <span className={`font-body text-sm tracking-[0.04em] ${isFree ? 'font-semi text-[#1a7a4a]' : 'font-medium text-text'}`}>
                           {isFree ? 'FREE' : `£${m.price.toFixed(2)}`}
                         </span>
                       </label>
@@ -369,30 +282,18 @@ const CheckoutPage = () => {
                 </FieldGroup>
 
                 {freeShippingRemaining > 0 && (
-                  <div style={{
-                    marginTop: '1rem', padding: '1rem 1.25rem',
-                    backgroundColor: '#fff', border: '1px solid #e5e5e5',
-                  }}>
-                    <div style={{
-                      display: 'flex', justifyContent: 'space-between',
-                      marginBottom: '0.625rem',
-                    }}>
-                      <span style={{
-                        fontFamily: '"Jost", sans-serif', fontSize: '0.72rem',
-                        color: '#666', letterSpacing: '0.05em',
-                      }}>Add <strong style={{ color: '#1a1a1a' }}>£{freeShippingRemaining.toFixed(2)}</strong> more for free standard delivery</span>
-                      <span style={{
-                        fontFamily: '"Jost", sans-serif', fontSize: '0.72rem',
-                        color: '#aaa',
-                      }}>{Math.round(freeShippingProgress)}%</span>
+                  <div className="mt-4 p-5 bg-white border border-border">
+                    <div className="flex justify-between mb-2.5">
+                      <span className="font-body text-[0.72rem] text-[#666] tracking-[0.05em]">
+                        Add <strong className="text-text">£{freeShippingRemaining.toFixed(2)}</strong> more for free standard delivery
+                      </span>
+                      <span className="font-body text-[0.72rem] text-[#aaa]">{Math.round(freeShippingProgress)}%</span>
                     </div>
-                    <div style={{ height: '3px', backgroundColor: '#e5e5e5', borderRadius: '2px' }}>
-                      <div style={{
-                        height: '100%', borderRadius: '2px',
-                        width: `${freeShippingProgress}%`,
-                        backgroundColor: '#1a1a1a',
-                        transition: 'width 0.4s ease',
-                      }} />
+                    <div className="h-[3px] bg-border rounded-sm">
+                      <div
+                        className="h-full rounded-sm bg-text transition-[width] duration-[400ms] ease"
+                        style={{ width: `${freeShippingProgress}%` }}
+                      />
                     </div>
                   </div>
                 )}
@@ -402,7 +303,7 @@ const CheckoutPage = () => {
               </>
             )}
 
-            {/* Step 3: Payment */}
+            {/* Step 3 */}
             {step === 3 && (
               <>
                 <StepHeading number={3} title="Payment" />
@@ -412,36 +313,33 @@ const CheckoutPage = () => {
                   onEdit={() => setStep(1)}
                 />
 
-                {/* Card brand logos row */}
-                <div style={{
-                  display: 'flex', gap: '0.5rem', marginBottom: '1.5rem',
-                }}>
+                {/* Card brand logos */}
+                <div className="flex gap-2 mb-6">
                   {[
                     { name: 'VISA', bg: '#1a1f71', color: '#fff' },
                     { name: 'MC', bg: '#eb001b', color: '#fff' },
                     { name: 'AMEX', bg: '#007bc1', color: '#fff' },
                     { name: 'APPLE', bg: '#000', color: '#fff' },
                   ].map(b => (
-                    <div key={b.name} style={{
-                      height: '28px', padding: '0 10px',
-                      backgroundColor: b.bg, borderRadius: '3px',
-                      display: 'flex', alignItems: 'center',
-                    }}>
-                      <span style={{
-                        fontFamily: '"Jost", sans-serif', fontSize: '0.6rem',
-                        letterSpacing: '0.06em', color: b.color, fontWeight: 700,
-                      }}>{b.name}</span>
+                    <div
+                      key={b.name}
+                      className="h-7 px-2.5 rounded-sm flex items-center"
+                      style={{ backgroundColor: b.bg }}
+                    >
+                      <span
+                        className="font-body text-[0.6rem] tracking-[0.06em] font-bold"
+                        style={{ color: b.color }}
+                      >{b.name}</span>
                     </div>
                   ))}
                 </div>
 
-                {/* Card form */}
                 <FieldGroup>
                   <FloatInput label="Card number" value={form.cardNumber}
                     onChange={v => set('cardNumber', formatCard(v))}
                     error={errors.cardNumber} maxLength={19}
                     placeholder="1234 5678 9012 3456" />
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.875rem' }}>
+                  <div className="grid grid-cols-2 gap-3.5">
                     <FloatInput label="Expiry (MM/YY)" value={form.cardExpiry}
                       onChange={v => set('cardExpiry', formatExpiry(v))}
                       error={errors.cardExpiry} maxLength={5} />
@@ -453,18 +351,9 @@ const CheckoutPage = () => {
                     onChange={v => set('cardName', v)} error={errors.cardName} />
                 </FieldGroup>
 
-                <div style={{
-                  display: 'flex', alignItems: 'center', gap: '0.5rem',
-                  padding: '0.875rem 1rem',
-                  backgroundColor: '#f8f8f6',
-                  border: '1px solid #e5e5e5',
-                  marginTop: '0.25rem',
-                }}>
-                  <FiShield size={13} strokeWidth={1.5} style={{ color: '#888', flexShrink: 0 }} />
-                  <span style={{
-                    fontFamily: '"Jost", sans-serif', fontSize: '0.7rem',
-                    color: '#888', letterSpacing: '0.04em', lineHeight: 1.5,
-                  }}>
+                <div className="flex items-center gap-2 px-4 py-3.5 bg-[#f8f8f6] border border-border mt-1">
+                  <FiShield size={13} strokeWidth={1.5} className="text-text-muted shrink-0" />
+                  <span className="font-body text-[0.7rem] text-text-muted tracking-[0.04em] leading-relaxed">
                     Your payment is protected by 256-bit SSL encryption. We never store your card details.
                   </span>
                 </div>
@@ -472,31 +361,17 @@ const CheckoutPage = () => {
                 {/* Place order */}
                 <button
                   type="submit"
-                  style={{
-                    marginTop: '2rem', width: '100%', height: '56px',
-                    backgroundColor: '#1a1a1a', color: '#fff',
-                    fontFamily: '"Jost", sans-serif', fontSize: '0.75rem',
-                    letterSpacing: '0.28em', textTransform: 'uppercase',
-                    border: 'none', cursor: 'pointer',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.75rem',
-                    transition: 'background-color 0.2s',
-                  }}
-                  onMouseEnter={e => e.currentTarget.style.backgroundColor = '#2d2d2d'}
-                  onMouseLeave={e => e.currentTarget.style.backgroundColor = '#1a1a1a'}
+                  className="mt-8 w-full h-14 bg-text text-white font-body text-xs tracking-[0.28em] uppercase border-none cursor-pointer flex items-center justify-center gap-3 transition-colors duration-200 hover:bg-[#2d2d2d]"
                 >
                   <FiLock size={13} strokeWidth={1.5} />
                   Place Order · £{total.toFixed(2)}
                 </button>
 
-                <p style={{
-                  marginTop: '1rem', textAlign: 'center',
-                  fontFamily: '"Jost", sans-serif', fontSize: '0.68rem',
-                  color: '#bbb', letterSpacing: '0.04em', lineHeight: 1.7,
-                }}>
+                <p className="mt-4 text-center font-body text-[0.68rem] text-[#bbb] tracking-[0.04em] leading-relaxed">
                   By placing your order you agree to our{' '}
-                  <Link to="/" style={{ color: '#888', textUnderlineOffset: '2px' }}>Terms</Link>
+                  <Link to="/" className="text-text-muted underline-offset-[2px]">Terms</Link>
                   {' '}&amp;{' '}
-                  <Link to="/" style={{ color: '#888', textUnderlineOffset: '2px' }}>Privacy Policy</Link>
+                  <Link to="/" className="text-text-muted underline-offset-[2px]">Privacy Policy</Link>
                 </p>
 
                 <BackLink onClick={() => setStep(2)} label="Back to shipping" />
@@ -506,90 +381,58 @@ const CheckoutPage = () => {
 
           {/* ══ RIGHT: Order Summary ══ */}
           <div
-            className={summaryOpen ? 'order-summary order-summary--open' : 'order-summary'}
+            className={`${summaryOpen ? 'order-summary order-summary--open' : 'order-summary'} bg-[#f5f3f0] border-l border-[#ebebeb] overflow-y-auto`}
             style={{
-              backgroundColor: '#f5f3f0',
-              borderLeft: '1px solid #ebebeb',
-              padding: 'clamp(2rem, 4vw, 3rem) clamp(1.25rem, 3vw, 2rem) 6rem',
-              position: 'sticky', top: '64px',
+              padding: 'clamp(2rem,4vw,3rem) clamp(1.25rem,3vw,2rem) 6rem',
+              position: 'sticky',
+              top: '64px',
               maxHeight: 'calc(100vh - 64px)',
-              overflowY: 'auto',
             }}
           >
 
-            <p style={{
-              fontFamily: '"Cormorant Garamond", Georgia, serif',
-              fontSize: '1.25rem', fontWeight: 400,
-              letterSpacing: '0.1em', color: '#1a1a1a',
-              marginBottom: '1.75rem',
-            }}>Your Order</p>
+            <p className="font-heading text-lg font-normal tracking-[0.1em] text-text mb-7">Your Order</p>
 
             {/* Items list */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', marginBottom: '1.75rem' }}>
+            <div className="flex flex-col gap-5 mb-7">
               {items.length === 0 ? (
-                <p style={{
-                  fontFamily: '"Jost", sans-serif', fontSize: '0.825rem',
-                  color: '#aaa', fontStyle: 'italic',
-                }}>Your bag is empty.</p>
+                <p className="font-body text-[0.825rem] text-[#aaa] italic">Your bag is empty.</p>
               ) : items.map((item, i) => (
-                <div key={i} style={{ display: 'flex', gap: '0.875rem', alignItems: 'flex-start' }}>
-                  <div style={{ position: 'relative', flexShrink: 0 }}>
-                    <div style={{
-                      width: '68px', height: '84px', overflow: 'hidden',
-                      backgroundColor: '#ece9e4',
-                    }}>
+                <div key={i} className="flex gap-3.5 items-start">
+                  <div className="relative shrink-0">
+                    <div className="w-[68px] h-[84px] overflow-hidden bg-[#ece9e4]">
                       <img
                         src={item.images?.[0] || item.image}
                         alt={item.name}
-                        style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                        className="w-full h-full object-cover block"
                       />
                     </div>
-                    <div style={{
-                      position: 'absolute', top: '-7px', right: '-7px',
-                      width: '20px', height: '20px', borderRadius: '50%',
-                      backgroundColor: '#555', color: '#fff',
-                      fontFamily: '"Jost", sans-serif', fontSize: '0.62rem', fontWeight: 600,
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    }}>{item.quantity}</div>
+                    <div className="absolute -top-[7px] -right-[7px] w-5 h-5 rounded-full bg-[#555] text-white font-body text-[0.62rem] font-semi flex items-center justify-center">
+                      {item.quantity}
+                    </div>
                   </div>
-                  <div style={{ flex: 1, minWidth: 0, paddingTop: '2px' }}>
-                    <p style={{
-                      fontFamily: '"Jost", sans-serif', fontSize: '0.8rem',
-                      fontWeight: 500, color: '#1a1a1a', letterSpacing: '0.03em',
-                      overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
-                      marginBottom: '4px',
-                    }}>{item.name}</p>
-                    <p style={{
-                      fontFamily: '"Jost", sans-serif', fontSize: '0.72rem',
-                      color: '#999', letterSpacing: '0.04em',
-                    }}>Size: {item.selectedSize}</p>
+                  <div className="flex-1 min-w-0 pt-0.5">
+                    <p className="font-body text-[0.8rem] font-medium text-text tracking-[0.03em] overflow-hidden text-ellipsis whitespace-nowrap mb-1">
+                      {item.name}
+                    </p>
+                    <p className="font-body text-[0.72rem] text-[#999] tracking-[0.04em]">Size: {item.selectedSize}</p>
                     {item.originalPrice && (
-                      <p style={{
-                        fontFamily: '"Jost", sans-serif', fontSize: '0.7rem',
-                        color: '#c41e3a', letterSpacing: '0.04em', marginTop: '3px',
-                      }}>Sale</p>
+                      <p className="font-body text-[0.7rem] text-sale tracking-[0.04em] mt-0.5">Sale</p>
                     )}
                   </div>
-                  <div style={{ textAlign: 'right', paddingTop: '2px', flexShrink: 0 }}>
-                    <p style={{
-                      fontFamily: '"Jost", sans-serif', fontSize: '0.875rem',
-                      fontWeight: 500, color: '#1a1a1a',
-                    }}>£{(item.price * item.quantity).toFixed(2)}</p>
+                  <div className="text-right pt-0.5 shrink-0">
+                    <p className="font-body text-sm font-medium text-text">£{(item.price * item.quantity).toFixed(2)}</p>
                     {item.quantity > 1 && (
-                      <p style={{
-                        fontFamily: '"Jost", sans-serif', fontSize: '0.68rem',
-                        color: '#bbb', marginTop: '2px',
-                      }}>£{item.price.toFixed(2)} each</p>
+                      <p className="font-body text-[0.68rem] text-[#bbb] mt-0.5">£{item.price.toFixed(2)} each</p>
                     )}
                   </div>
                 </div>
               ))}
             </div>
 
-            <div style={{ height: '1px', backgroundColor: '#e0ddd8', marginBottom: '1.25rem' }} />
+            <div className="h-px bg-[#e0ddd8] mb-5" />
 
             {/* Totals */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
+            <div className="flex flex-col gap-[0.7rem]">
               <TotalRow label="Subtotal" value={`£${subtotal.toFixed(2)}`} />
               <TotalRow
                 label="Shipping"
@@ -598,40 +441,21 @@ const CheckoutPage = () => {
               />
             </div>
 
-            <div style={{
-              display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-              marginTop: '1rem', paddingTop: '1rem',
-              borderTop: '1px solid #d5d2ce',
-            }}>
-              <span style={{
-                fontFamily: '"Cormorant Garamond", Georgia, serif',
-                fontSize: '1.1rem', fontWeight: 400,
-                letterSpacing: '0.06em', color: '#1a1a1a',
-              }}>Total</span>
-              <span style={{
-                fontFamily: '"Cormorant Garamond", Georgia, serif',
-                fontSize: '1.4rem', fontWeight: 400,
-                letterSpacing: '0.04em', color: '#1a1a1a',
-              }}>£{total.toFixed(2)}</span>
+            <div className="flex items-center justify-between mt-4 pt-4 border-t border-[#d5d2ce]">
+              <span className="font-heading text-[1.1rem] font-normal tracking-[0.06em] text-text">Total</span>
+              <span className="font-heading text-[1.4rem] font-normal tracking-[0.04em] text-text">£{total.toFixed(2)}</span>
             </div>
 
             {/* Trust row */}
-            <div style={{
-              marginTop: '2rem', paddingTop: '1.5rem',
-              borderTop: '1px solid #e0ddd8',
-              display: 'flex', flexDirection: 'column', gap: '0.75rem',
-            }}>
+            <div className="mt-8 pt-6 border-t border-[#e0ddd8] flex flex-col gap-3">
               {[
                 { icon: FiShield, label: '256-bit SSL encryption' },
                 { icon: FiRefreshCcw, label: '30-day free returns' },
                 { icon: FiTruck, label: 'Free delivery over £120' },
               ].map(({ icon: Icon, label }) => (
-                <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
-                  <Icon size={13} strokeWidth={1.5} style={{ color: '#aaa', flexShrink: 0 }} />
-                  <span style={{
-                    fontFamily: '"Jost", sans-serif', fontSize: '0.7rem',
-                    color: '#aaa', letterSpacing: '0.06em',
-                  }}>{label}</span>
+                <div key={label} className="flex items-center gap-2.5">
+                  <Icon size={13} strokeWidth={1.5} className="text-[#aaa] shrink-0" />
+                  <span className="font-body text-[0.7rem] text-[#aaa] tracking-[0.06em]">{label}</span>
                 </div>
               ))}
             </div>
@@ -664,110 +488,66 @@ const CheckoutPage = () => {
 /* ─── Sub-components ─── */
 
 const StepHeading = ({ number, title }) => (
-  <div style={{ marginBottom: '1.75rem' }}>
-    <p style={{
-      fontFamily: '"Jost", sans-serif', fontSize: '0.62rem',
-      letterSpacing: '0.28em', textTransform: 'uppercase',
-      color: '#aaa', marginBottom: '0.4rem',
-    }}>Step {number} of 3</p>
-    <h2 style={{
-      fontFamily: '"Cormorant Garamond", Georgia, serif',
-      fontSize: '1.6rem', fontWeight: 300,
-      letterSpacing: '0.06em', color: '#1a1a1a',
-    }}>{title}</h2>
+  <div className="mb-7">
+    <p className="font-body text-[0.62rem] tracking-[0.28em] uppercase text-[#aaa] mb-1.5">Step {number} of 3</p>
+    <h2 className="font-heading text-xl font-light tracking-[0.06em] text-text">{title}</h2>
   </div>
 );
 
 const SectionDivider = ({ label }) => (
-  <div style={{
-    display: 'flex', alignItems: 'center', gap: '1rem',
-    margin: '1.75rem 0 1.25rem',
-  }}>
-    <div style={{ flex: 1, height: '1px', backgroundColor: '#e5e5e5' }} />
-    <span style={{
-      fontFamily: '"Jost", sans-serif', fontSize: '0.62rem',
-      letterSpacing: '0.22em', textTransform: 'uppercase', color: '#bbb',
-      whiteSpace: 'nowrap',
-    }}>{label}</span>
-    <div style={{ flex: 1, height: '1px', backgroundColor: '#e5e5e5' }} />
+  <div className="flex items-center gap-4 my-7">
+    <div className="flex-1 h-px bg-border" />
+    <span className="font-body text-[0.62rem] tracking-widest uppercase text-[#bbb] whitespace-nowrap">{label}</span>
+    <div className="flex-1 h-px bg-border" />
   </div>
 );
 
 const FieldGroup = ({ children }) => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem', marginBottom: '0.25rem' }}>
-    {children}
-  </div>
+  <div className="flex flex-col gap-3.5 mb-1">{children}</div>
 );
 
 const CompletedSummary = ({ lines, onEdit }) => (
-  <div style={{
-    display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start',
-    padding: '1rem 1.25rem',
-    backgroundColor: '#fff', border: '1px solid #e5e5e5',
-    marginBottom: '1.75rem',
-  }}>
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+  <div className="flex justify-between items-start px-5 py-4 bg-white border border-border mb-7">
+    <div className="flex flex-col gap-[3px]">
       {lines.filter(Boolean).map((l, i) => (
-        <span key={i} style={{
-          fontFamily: '"Jost", sans-serif',
-          fontSize: i === 0 ? '0.75rem' : '0.72rem',
-          color: i === 0 ? '#555' : '#aaa',
-          letterSpacing: '0.04em',
-        }}>{l}</span>
+        <span
+          key={i}
+          className={`font-body tracking-[0.04em] ${i === 0 ? 'text-xs text-text-mid' : 'text-[0.72rem] text-[#aaa]'}`}
+        >{l}</span>
       ))}
     </div>
-    <button type="button" onClick={onEdit} style={{
-      fontFamily: '"Jost", sans-serif', fontSize: '0.68rem',
-      letterSpacing: '0.18em', textTransform: 'uppercase',
-      color: '#888', background: 'none', border: 'none', cursor: 'pointer',
-      textDecoration: 'underline', textUnderlineOffset: '3px',
-      whiteSpace: 'nowrap', paddingTop: '2px', flexShrink: 0,
-      transition: 'color 0.2s',
-    }}
-      onMouseEnter={e => e.currentTarget.style.color = '#1a1a1a'}
-      onMouseLeave={e => e.currentTarget.style.color = '#888'}
+    <button
+      type="button"
+      onClick={onEdit}
+      className="font-body text-[0.68rem] tracking-[0.18em] uppercase text-text-muted bg-none border-none cursor-pointer underline underline-offset-[3px] whitespace-nowrap pt-0.5 shrink-0 transition-colors duration-200 hover:text-text"
     >Edit</button>
   </div>
 );
 
 const StepButton = ({ onClick, label }) => (
   <button
-    type="button" onClick={onClick}
-    style={{
-      marginTop: '2rem', width: '100%', height: '54px',
-      backgroundColor: '#1a1a1a', color: '#fff',
-      fontFamily: '"Jost", sans-serif', fontSize: '0.72rem',
-      letterSpacing: '0.28em', textTransform: 'uppercase',
-      border: 'none', cursor: 'pointer', transition: 'background-color 0.2s',
-    }}
-    onMouseEnter={e => e.currentTarget.style.backgroundColor = '#2d2d2d'}
-    onMouseLeave={e => e.currentTarget.style.backgroundColor = '#1a1a1a'}
+    type="button"
+    onClick={onClick}
+    className="mt-8 w-full h-[54px] bg-text text-white font-body text-[0.72rem] tracking-[0.28em] uppercase border-none cursor-pointer transition-colors duration-200 hover:bg-[#2d2d2d]"
   >{label}</button>
 );
 
 const BackLink = ({ to, onClick, label }) => {
   const inner = (
-    <span style={{
-      fontFamily: '"Jost", sans-serif', fontSize: '0.7rem',
-      letterSpacing: '0.15em', textTransform: 'uppercase',
-      color: '#aaa', textDecoration: 'underline', textUnderlineOffset: '3px',
-      cursor: 'pointer', transition: 'color 0.2s', display: 'inline-block',
-      marginTop: '1rem',
-    }}
-      onMouseEnter={e => e.currentTarget.style.color = '#1a1a1a'}
-      onMouseLeave={e => e.currentTarget.style.color = '#aaa'}
+    <span
+      className="font-body text-[0.7rem] tracking-wider uppercase text-[#aaa] underline underline-offset-[3px] cursor-pointer transition-colors duration-200 inline-block mt-4 hover:text-text"
     >{label}</span>
   );
   return to
-    ? <div style={{ textAlign: 'center' }}><Link to={to}>{inner}</Link></div>
-    : <div style={{ textAlign: 'center' }} onClick={onClick}>{inner}</div>;
+    ? <div className="text-center"><Link to={to}>{inner}</Link></div>
+    : <div className="text-center" onClick={onClick}>{inner}</div>;
 };
 
 const FloatInput = ({ label, value, onChange, error, type = 'text', maxLength, placeholder }) => {
   const [focused, setFocused] = useState(false);
   const filled = value.length > 0;
   return (
-    <div style={{ position: 'relative' }}>
+    <div className="relative">
       <input
         type={type}
         value={value}
@@ -776,35 +556,25 @@ const FloatInput = ({ label, value, onChange, error, type = 'text', maxLength, p
         placeholder={focused ? (placeholder || '') : ''}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
+        className="w-full h-[52px] font-body text-sm text-text bg-white outline-none box-border transition-[border-color,padding] duration-150"
         style={{
-          width: '100%', height: '52px',
           padding: filled || focused ? '18px 14px 6px' : '0 14px',
-          fontFamily: '"Jost", sans-serif', fontSize: '0.875rem',
-          color: '#1a1a1a', backgroundColor: '#fff',
           border: `1px solid ${error ? '#c41e3a' : focused ? '#1a1a1a' : '#d8d5d0'}`,
-          outline: 'none', boxSizing: 'border-box',
-          transition: 'border-color 0.15s, padding 0.15s',
         }}
       />
-      <label style={{
-        position: 'absolute',
-        left: '14px',
-        top: filled || focused ? '8px' : '50%',
-        transform: filled || focused ? 'none' : 'translateY(-50%)',
-        fontFamily: '"Jost", sans-serif',
-        fontSize: filled || focused ? '0.6rem' : '0.8rem',
-        letterSpacing: filled || focused ? '0.12em' : '0.04em',
-        textTransform: filled || focused ? 'uppercase' : 'none',
-        color: error ? '#c41e3a' : focused ? '#888' : '#bbb',
-        pointerEvents: 'none',
-        transition: 'all 0.18s ease',
-      }}>{label}</label>
+      <label
+        className="absolute left-3.5 pointer-events-none transition-all duration-[180ms] ease font-body"
+        style={{
+          top: filled || focused ? '8px' : '50%',
+          transform: filled || focused ? 'none' : 'translateY(-50%)',
+          fontSize: filled || focused ? '0.6rem' : '0.8rem',
+          letterSpacing: filled || focused ? '0.12em' : '0.04em',
+          textTransform: filled || focused ? 'uppercase' : 'none',
+          color: error ? '#c41e3a' : focused ? '#888' : '#bbb',
+        }}
+      >{label}</label>
       {error && (
-        <span style={{
-          fontFamily: '"Jost", sans-serif', fontSize: '0.65rem',
-          color: '#c41e3a', letterSpacing: '0.04em',
-          display: 'block', marginTop: '4px',
-        }}>{error}</span>
+        <span className="font-body text-[0.65rem] text-sale tracking-[0.04em] block mt-1">{error}</span>
       )}
     </div>
   );
@@ -813,50 +583,39 @@ const FloatInput = ({ label, value, onChange, error, type = 'text', maxLength, p
 const FloatSelect = ({ label, value, onChange, options }) => {
   const [focused, setFocused] = useState(false);
   return (
-    <div style={{ position: 'relative' }}>
-      <label style={{
-        position: 'absolute', left: '14px', top: '8px',
-        fontFamily: '"Jost", sans-serif', fontSize: '0.6rem',
-        letterSpacing: '0.12em', textTransform: 'uppercase', color: '#bbb',
-        pointerEvents: 'none', zIndex: 1,
-      }}>{label}</label>
+    <div className="relative">
+      <label className="absolute left-3.5 top-2 font-body text-[0.6rem] tracking-[0.12em] uppercase text-[#bbb] pointer-events-none z-[1]">
+        {label}
+      </label>
       <select
         value={value}
         onChange={e => onChange(e.target.value)}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
+        className="w-full h-[52px] font-body text-sm text-text bg-white outline-none appearance-none cursor-pointer box-border transition-[border-color] duration-150"
         style={{
-          width: '100%', height: '52px',
           padding: '18px 38px 6px 14px',
-          fontFamily: '"Jost", sans-serif', fontSize: '0.875rem',
-          color: '#1a1a1a', backgroundColor: '#fff',
           border: `1px solid ${focused ? '#1a1a1a' : '#d8d5d0'}`,
-          outline: 'none', appearance: 'none', WebkitAppearance: 'none',
-          cursor: 'pointer', boxSizing: 'border-box',
-          transition: 'border-color 0.15s',
+          WebkitAppearance: 'none',
         }}
       >
         {options.map(o => <option key={o}>{o}</option>)}
       </select>
-      <FiChevronDown size={13} strokeWidth={1.5} style={{
-        position: 'absolute', right: '14px', top: '50%',
-        transform: 'translateY(-50%)', pointerEvents: 'none', color: '#aaa',
-      }} />
+      <FiChevronDown
+        size={13}
+        strokeWidth={1.5}
+        className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-[#aaa]"
+      />
     </div>
   );
 };
 
 const TotalRow = ({ label, value, accent, green }) => (
-  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-    <span style={{
-      fontFamily: '"Jost", sans-serif', fontSize: '0.78rem',
-      color: '#777', letterSpacing: '0.05em',
-    }}>{label}</span>
-    <span style={{
-      fontFamily: '"Jost", sans-serif', fontSize: '0.825rem',
-      color: accent ? '#c41e3a' : green ? '#1a7a4a' : '#1a1a1a',
-      fontWeight: 500, letterSpacing: '0.04em',
-    }}>{value}</span>
+  <div className="flex justify-between items-center">
+    <span className="font-body text-[0.78rem] text-[#777] tracking-[0.05em]">{label}</span>
+    <span
+      className={`font-body text-[0.825rem] font-medium tracking-[0.04em] ${accent ? 'text-sale' : green ? 'text-[#1a7a4a]' : 'text-text'}`}
+    >{value}</span>
   </div>
 );
 

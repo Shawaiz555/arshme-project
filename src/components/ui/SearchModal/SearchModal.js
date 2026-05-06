@@ -47,56 +47,32 @@ const SearchModal = () => {
 
   return (
     <div
-      className="modal-overlay"
+      className="modal-overlay fixed inset-0 bg-black/50 backdrop-blur-sm z-[9999] flex items-start justify-center pt-[10vh] px-4"
       onClick={closeSearch}
-      style={{
-        position: 'fixed', inset: 0,
-        background: 'rgba(0,0,0,0.5)',
-        backdropFilter: 'blur(4px)',
-        zIndex: 9999,
-        display: 'flex', alignItems: 'flex-start', justifyContent: 'center',
-        paddingTop: '10vh', paddingLeft: '1rem', paddingRight: '1rem',
-      }}
     >
       <div
-        className="modal-slide-down"
+        className="modal-slide-down w-full max-w-[640px] bg-white shadow-lg"
         onClick={e => e.stopPropagation()}
-        style={{
-          width: '100%', maxWidth: '640px',
-          backgroundColor: '#fff',
-          boxShadow: '0 8px 40px rgba(0,0,0,0.15)',
-        }}
       >
         {/* Input row */}
-        <form onSubmit={handleSubmit} style={{
-          display: 'flex', alignItems: 'center', gap: '0.75rem',
-          padding: '1rem 1.25rem',
-          borderBottom: '1px solid #e5e5e5',
-        }}>
-          <FiSearch size={18} strokeWidth={1.5} style={{ color: '#888888', flexShrink: 0 }} />
+        <form
+          onSubmit={handleSubmit}
+          className="flex items-center gap-3 px-5 py-4 border-b border-border"
+        >
+          <FiSearch size={18} strokeWidth={1.5} className="text-text-muted shrink-0" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={e => setQuery(e.target.value)}
             placeholder="Search for abayas, maxis, dresses…"
-            style={{
-              flex: 1, background: 'transparent', border: 'none', outline: 'none',
-              fontFamily: '"Jost", sans-serif', fontSize: '0.9375rem',
-              letterSpacing: '0.04em', color: '#1a1a1a',
-            }}
+            className="flex-1 bg-transparent border-none outline-none font-body text-base tracking-[0.04em] text-text"
           />
           <button
             type="button"
             onClick={closeSearch}
             aria-label="Close search"
-            style={{
-              background: 'none', border: 'none', cursor: 'pointer',
-              display: 'flex', alignItems: 'center', padding: '0.25rem',
-              color: '#1a1a1a', flexShrink: 0, transition: 'opacity 0.2s',
-            }}
-            onMouseEnter={e => e.currentTarget.style.opacity = '0.5'}
-            onMouseLeave={e => e.currentTarget.style.opacity = '1'}
+            className="bg-none border-none cursor-pointer flex items-center p-1 text-text shrink-0 transition-opacity duration-200 hover:opacity-50"
           >
             <FiX size={20} strokeWidth={1.5} />
           </button>
@@ -104,48 +80,34 @@ const SearchModal = () => {
 
         {/* Results */}
         {results.length > 0 && (
-          <div style={{ maxHeight: '400px', overflowY: 'auto' }}>
+          <div className="max-h-[400px] overflow-y-auto">
             {results.map(product => (
               <Link
                 key={product.id}
                 to={`/products/${product.slug}`}
                 onClick={closeSearch}
-                style={{
-                  display: 'flex', alignItems: 'center', gap: '1rem',
-                  padding: '0.75rem 1.25rem',
-                  borderBottom: '1px solid #f0f0f0',
-                  transition: 'background 0.15s ease',
-                }}
-                onMouseEnter={e => e.currentTarget.style.background = '#f8f7f5'}
-                onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+                className="flex items-center gap-4 px-5 py-3 border-b border-[#f0f0f0] transition-colors duration-150 hover:bg-surface"
               >
-                <div style={{
-                  width: '52px', height: '65px', flexShrink: 0,
-                  backgroundColor: '#f4f1ee', overflow: 'hidden',
-                }}>
+                <div className="w-[52px] h-[65px] shrink-0 bg-surface-warm overflow-hidden">
                   <img
                     src={product.images?.[0]}
                     alt={product.name}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                    className="w-full h-full object-cover block"
                   />
                 </div>
-                <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                  <p style={{
-                    fontFamily: '"Jost", sans-serif', fontSize: '0.875rem',
-                    fontWeight: 500, color: '#1a1a1a',
-                    overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
-                  }}>{product.name}</p>
-                  <p style={{
-                    fontFamily: '"Jost", sans-serif', fontSize: '0.75rem',
-                    color: '#888888', letterSpacing: '0.08em', textTransform: 'capitalize',
-                  }}>{product.category}</p>
+                <div className="flex-1 min-w-0 flex flex-col gap-1">
+                  <p className="font-body text-sm font-medium text-text overflow-hidden text-ellipsis whitespace-nowrap">
+                    {product.name}
+                  </p>
+                  <p className="font-body text-xs text-text-muted tracking-wide capitalize">
+                    {product.category}
+                  </p>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
-                  <span style={{
-                    fontFamily: '"Jost", sans-serif', fontSize: '0.875rem',
-                    fontWeight: 500, color: '#1a1a1a',
-                  }}>£{product.price.toFixed(2)}</span>
-                  <FiArrowRight size={13} strokeWidth={1.5} style={{ color: '#888888' }} />
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className="font-body text-sm font-medium text-text">
+                    £{product.price.toFixed(2)}
+                  </span>
+                  <FiArrowRight size={13} strokeWidth={1.5} className="text-text-muted" />
                 </div>
               </Link>
             ))}
@@ -153,17 +115,13 @@ const SearchModal = () => {
         )}
 
         {q.length >= 2 && results.length === 0 && (
-          <p style={{
-            fontFamily: '"Jost", sans-serif', fontSize: '0.875rem',
-            color: '#888888', letterSpacing: '0.08em',
-            textAlign: 'center', padding: '2rem 1.25rem',
-          }}>
+          <p className="font-body text-sm text-text-muted tracking-wide text-center px-5 py-8">
             No results for &ldquo;{query}&rdquo;
           </p>
         )}
 
         {q.length < 2 && (
-          <div style={{ padding: '1rem 1.25rem', display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <div className="px-5 py-4 flex gap-2 flex-wrap">
             {['Abayas', 'Maxis', 'Occasion', 'New In', 'Sale'].map(tag => (
               <QuickTag key={tag} label={tag} onClick={() => setQuery(tag.toLowerCase())} />
             ))}
@@ -174,24 +132,13 @@ const SearchModal = () => {
   );
 };
 
-const QuickTag = ({ label, onClick }) => {
-  const [hovered, setHovered] = useState(false);
-  return (
-    <button
-      onClick={onClick}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      style={{
-        fontFamily: '"Jost", sans-serif', fontSize: '0.6875rem',
-        letterSpacing: '0.15em', textTransform: 'uppercase',
-        padding: '0.375rem 0.875rem',
-        border: `1px solid ${hovered ? '#1a1a1a' : '#e5e5e5'}`,
-        color: hovered ? '#1a1a1a' : '#555555',
-        background: 'none', cursor: 'pointer',
-        transition: 'border-color 0.2s, color 0.2s',
-      }}
-    >{label}</button>
-  );
-};
+const QuickTag = ({ label, onClick }) => (
+  <button
+    onClick={onClick}
+    className="font-body text-[0.6875rem] tracking-wider uppercase px-3.5 py-1.5 border border-border text-text-mid bg-none cursor-pointer transition-[border-color,color] duration-200 hover:border-text hover:text-text"
+  >
+    {label}
+  </button>
+);
 
 export default SearchModal;

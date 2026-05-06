@@ -33,73 +33,50 @@ const PromotionBanner = ({
         height: 'clamp(500px, 80vh, 900px)',
         backgroundImage: `url(${image})`,
         backgroundSize: 'cover',
-        backgroundPosition: 'center',
+        backgroundPosition: 'top center',
         backgroundRepeat: 'no-repeat',
         overflow: 'hidden',
       }}
     >
       {/* Overlay */}
-      <div style={{
-        position: 'absolute',
-        inset: 0,
-        background: 'linear-gradient(to bottom, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.72) 100%)',
-      }} />
+      <div
+        className="absolute inset-0"
+        style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.72) 100%)' }}
+      />
 
       {/* Content container */}
-      <div style={{
-        position: 'relative',
-        height: '100%',
-        maxWidth: '1440px',
-        margin: '0 auto',
-        padding: '0 clamp(1rem, 4vw, 2rem)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: justify,
-      }}>
+      <div
+        className="relative h-full max-w-site mx-auto px-[clamp(1rem,4vw,2rem)] flex items-center"
+        style={{ justifyContent: justify }}
+      >
         <div
-          className="promo-content"
+          className="promo-content flex flex-col gap-5 max-w-[600px]"
           style={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '1.25rem',
-            maxWidth: '600px',
             textShadow: '0 1px 8px rgba(0,0,0,0.3)',
             textAlign,
             alignItems: contentPosition === 'center' ? 'center' : 'flex-start',
           }}
         >
-          <h2 style={{
-            fontFamily: '"Cormorant Garamond", Georgia, serif',
-            fontWeight: 300,
-            color: '#fff',
-            lineHeight: 1.1,
-            fontSize: 'clamp(2.75rem, 5.5vw, 5rem)',
-          }}>
+          <h2
+            className="font-heading font-light text-white leading-tight"
+            style={{ fontSize: 'clamp(2.75rem, 5.5vw, 5rem)' }}
+          >
             {title}
           </h2>
-          <p style={{
-            color: 'rgba(255,255,255,0.9)',
-            fontSize: 'clamp(0.95rem, 1.5vw, 1.15rem)',
-            overflow: 'hidden',
-            display: '-webkit-box',
-            WebkitLineClamp: 2,
-            WebkitBoxOrient: 'vertical',
-          }}>
+          <p
+            className="text-white/90 overflow-hidden"
+            style={{
+              fontSize: 'clamp(0.95rem, 1.5vw, 1.15rem)',
+              display: '-webkit-box',
+              WebkitLineClamp: 2,
+              WebkitBoxOrient: 'vertical',
+            }}
+          >
             {subtitle}
           </p>
           <Link
             to={ctaLink}
-            style={{
-              color: '#fff',
-              fontSize: '0.75rem',
-              letterSpacing: '0.22em',
-              textTransform: 'uppercase',
-              textDecoration: 'underline',
-              textUnderlineOffset: '4px',
-              transition: 'opacity 0.25s ease',
-            }}
-            onMouseEnter={e => e.currentTarget.style.opacity = '0.7'}
-            onMouseLeave={e => e.currentTarget.style.opacity = '1'}
+            className="text-white text-xs tracking-widest uppercase underline underline-offset-4 transition-opacity duration-[250ms] hover:opacity-70"
           >
             {ctaText}
           </Link>
