@@ -2,9 +2,11 @@ import HeroSection from '../../components/home/HeroSection';
 import BrandStatement from '../../components/home/BrandStatement';
 import ProductSection from '../../components/home/ProductSection';
 import PromotionBanner from '../../components/home/PromotionBanner';
+import DualPromoBanner from '../../components/home/DualPromoBanner/DualPromoBanner';
+import FAQSection from '../../components/home/FAQSection/FAQSection';
 import CategoryGrid from '../../components/home/CategoryGrid';
 import TrustBar from '../../components/home/TrustBar';
-import { getSaleProducts, getNewProducts, getBestSellers } from '../../data/products';
+import { getSaleProducts, getNewProducts } from '../../data/products';
 import { homepageSections } from '../../data/navigation';
 
 const HomePage = () => (
@@ -12,18 +14,34 @@ const HomePage = () => (
     <HeroSection />
     <BrandStatement />
 
-    <PromotionBanner
-      title="Occasion Ready"
-      subtitle="Dresses for upcoming weddings, evenings, and everything in between"
-      image="/assets/images/Hero1.jpg"
-      ctaLink="/products"
-      contentPosition="left"
+    <DualPromoBanner
+      left={{
+        image: '/assets/images/Hero2.jpg',
+        bgPosition: 'center',
+        tag: 'New Collection',
+        title: 'Modest Luxury',
+        subtitle: 'Elevated silhouettes for every occasion — crafted in premium fabrics.',
+        ctaText: 'Shop Collection',
+        ctaLink: '/products',
+        label: 'Arshmé — Spring 2025',
+      }}
+      right={{
+        image: '/assets/images/Hero1.jpg',
+        bgPosition: 'top center',
+        tag: 'Exclusive Offer',
+        title: 'Up to 40% Off',
+        subtitle: 'Our most-loved styles, now at an exceptional price. Limited time only.',
+        ctaText: 'Shop The Sale',
+        ctaLink: '/products',
+        label: 'Sale — Ends Soon',
+      }}
     />
+
 
     <ProductSection
       title="Sale Most Wanted"
       products={getSaleProducts()}
-      viewAllHref="/sale"
+      viewAllHref="/products"
     />
 
     <PromotionBanner
@@ -36,25 +54,16 @@ const HomePage = () => (
 
     <TrustBar />
 
-    <PromotionBanner
-      title="New Print Dresses"
-      subtitle="Hand-sketched prints crafted in our signature premium fabrics"
-      image="/assets/images/Hero3.jpg"
-      ctaLink="/products"
-      contentPosition="right"
-    />
-
     <ProductSection
       title="New Arrivals"
       products={getNewProducts()}
-      viewAllHref="/new-arrivals"
+      viewAllHref="/products"
     />
-    <ProductSection
-      title="Best Sellers"
-      products={getBestSellers()}
-      viewAllHref="/best-sellers"
-    />
+
+    <FAQSection />
+
     <CategoryGrid title="Discover More" items={homepageSections.discoverMore} />
+
   </>
 );
 

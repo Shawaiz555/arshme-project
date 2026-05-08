@@ -430,3 +430,108 @@ textarea {
     grid-template-columns: repeat(5, 1fr);
   }
 }
+
+/* ─── Dual promotion banner ─────────────────────────────────────────── */
+.dual-promo-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) {
+  .dual-promo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.dual-promo-panel {
+  position: relative;
+  height: clamp(480px, 80vh, 820px);
+  overflow: hidden;
+}
+
+.dual-promo-panel:hover .dual-promo-bg {
+  transform: scale(1.04);
+}
+
+/* ─── FAQ grid ──────────────────────────────────────────────────────── */
+.faq-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+@media (min-width: 900px) {
+  .faq-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 4rem;
+  }
+}
+
+.faq-col {
+  border-top: 1px solid #e5e5e5;
+}
+
+.faq-item button:focus-visible {
+  outline: 2px solid #1a1a1a;
+  outline-offset: 2px;
+}
+
+/* ─── Story page — Values section layout ────────────────────────────── */
+.values-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+@media (min-width: 900px) {
+  .values-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+}
+
+.values-image-col {
+  display: none;
+}
+@media (min-width: 900px) {
+  .values-image-col {
+    display: block;
+    position: sticky;
+    top: calc(var(--announcement-h) + var(--navbar-h) + 2rem);
+  }
+}
+
+.values-image-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(420px, 60vh, 680px);
+  overflow: hidden;
+}
+
+.values-list-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.value-card {
+  padding: 2.2rem 0;
+  cursor: default;
+}
+
+.value-card-inner {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr auto;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.value-card-arrow {
+  margin-top: 0.3rem;
+}
+
+@media (max-width: 480px) {
+  .value-card-inner {
+    grid-template-columns: 3.5rem 1fr;
+  }
+  .value-card-arrow {
+    display: none;
+  }
+}

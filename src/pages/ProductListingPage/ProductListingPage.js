@@ -17,8 +17,36 @@ const categoryDescriptions = {
   occasion: 'Beautifully crafted occasion dresses designed to make you shine.',
 };
 
-const ALL_SIZES   = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', 'One Size'];
-const ALL_COLOURS = ['Black', 'White', 'Navy', 'Camel', 'Grey', 'Blush', 'Green', 'Burgundy', 'Ivory', 'Sand'];
+const ALL_SIZES = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', 'One Size'];
+
+// Derived from actual product data so the filter only shows colours that exist
+const ALL_COLOURS = [...new Set(products.flatMap(p => p.colors ?? []))].sort();
+
+const COLOUR_HEX = {
+  'Black': '#1a1a1a',
+  'Navy': '#1b2a4a',
+  'Taupe': '#b5a898',
+  'Black/Brown': '#2e1f15',
+  'Blush': '#e8b4b8',
+  'White': '#f5f5f5',
+  'Sage': '#8faa8b',
+  'Emerald': '#2d6a4f',
+  'Plum': '#7b2d5e',
+  'Midnight': '#191970',
+  'Sand': '#c4a882',
+  'Stone': '#928374',
+  'Camel': '#c19a6b',
+  'Rose': '#e8a0a0',
+  'Midnight Blue': '#1b2a5e',
+  'Rust': '#b7410e',
+  'Forest': '#2d5a27',
+  'Charcoal': '#4a4a4a',
+  'Pink/White': '#f2c4ce',
+  'Blue/White': '#add8e6',
+  'Ivory': '#fffff0',
+  'Champagne': '#f7e7ce',
+};
+
 const PRICE_RANGES = [
   { label: 'Under £25',   min: 0,   max: 25  },
   { label: '£25 – £50',  min: 25,  max: 50  },
@@ -51,14 +79,14 @@ const ProductListingPage = () => {
       ? [...products]
       : products.filter(p => p.category === category);
 
-    if (filterInStock)        list = list.filter(p => p.sizes?.length > 0);
+    if (filterInStock)        list = list.filter(p => p.inStock !== false);
     if (filterSizes.length)   list = list.filter(p => filterSizes.some(s => p.sizes?.includes(s)));
-    if (filterColours.length) list = list.filter(p => filterColours.some(c => p.colors?.some(pc => pc.toLowerCase().includes(c.toLowerCase()))));
+    if (filterColours.length) list = list.filter(p => filterColours.some(c => p.colors?.some(pc => pc.toLowerCase() === c.toLowerCase())));
     if (filterPrices.length) {
       list = list.filter(p =>
         filterPrices.some(label => {
           const range = PRICE_RANGES.find(r => r.label === label);
-          return range && p.price >= range.min && p.price < range.max;
+          return range && p.price >= range.min && p.price <= range.max;
         })
       );
     }
@@ -189,71 +217,81 @@ const ProductListingPage = () => {
               </button>
             )}
 
-            {[
-              {
-                title: 'Availability',
-                content: (
-                  <label className="flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={filterInStock}
-                      onChange={e => setFilterInStock(e.target.checked)}
-                      className="w-3.5 h-3.5 accent-text cursor-pointer"
-                    />
-                    <span className="font-body text-sm text-text-mid">In Stock</span>
-                  </label>
-                ),
-              },
-              {
-                title: 'Size',
-                content: ALL_SIZES.map(s => (
-                  <label key={s} className="flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={filterSizes.includes(s)}
-                      onChange={() => toggleItem(filterSizes, setFilterSizes, s)}
-                      className="w-3.5 h-3.5 accent-text cursor-pointer"
-                    />
-                    <span className="font-body text-sm text-text-mid">{s}</span>
-                  </label>
-                )),
-              },
-              {
-                title: 'Colour',
-                content: ALL_COLOURS.map(c => (
-                  <label key={c} className="flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={filterColours.includes(c)}
-                      onChange={() => toggleItem(filterColours, setFilterColours, c)}
-                      className="w-3.5 h-3.5 accent-text cursor-pointer"
-                    />
-                    <span className="font-body text-sm text-text-mid">{c}</span>
-                  </label>
-                )),
-              },
-              {
-                title: 'Price',
-                content: PRICE_RANGES.map(r => (
-                  <label key={r.label} className="flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={filterPrices.includes(r.label)}
-                      onChange={() => toggleItem(filterPrices, setFilterPrices, r.label)}
-                      className="w-3.5 h-3.5 accent-text cursor-pointer"
-                    />
-                    <span className="font-body text-sm text-text-mid">{r.label}</span>
-                  </label>
-                )),
-              },
-            ].map(({ title, content }) => (
-              <div key={title} className="flex flex-col gap-3">
-                <h3 className="font-body text-[0.6875rem] font-bold tracking-widest uppercase text-text border-b border-border pb-2">
-                  {title}
-                </h3>
-                <div className="flex flex-col gap-2">{content}</div>
+            {/* Availability */}
+            <FilterSection title="Availability">
+              <label className="flex items-center gap-2.5 cursor-pointer group">
+                <span
+                  className={`w-3.5 h-3.5 border flex items-center justify-center flex-shrink-0 transition-colors duration-150 ${filterInStock ? 'bg-text border-text' : 'border-border bg-white'}`}
+                >
+                  {filterInStock && (
+                    <svg width="8" height="6" viewBox="0 0 8 6" fill="none">
+                      <path d="M1 3l2 2 4-4" stroke="white" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  )}
+                </span>
+                <input type="checkbox" checked={filterInStock} onChange={e => setFilterInStock(e.target.checked)} className="sr-only" />
+                <span className="font-body text-sm text-text-mid group-hover:text-text transition-colors duration-150">In Stock</span>
+              </label>
+            </FilterSection>
+
+            {/* Size */}
+            <FilterSection title="Size">
+              <div className="flex flex-wrap gap-1.5">
+                {ALL_SIZES.map(s => (
+                  <button
+                    key={s}
+                    onClick={() => toggleItem(filterSizes, setFilterSizes, s)}
+                    className={`font-body text-[0.7rem] tracking-wide px-2.5 py-1 border transition-all duration-150 cursor-pointer ${
+                      filterSizes.includes(s)
+                        ? 'bg-text text-white border-text'
+                        : 'bg-white text-text-mid border-border hover:border-text hover:text-text'
+                    }`}
+                  >
+                    {s}
+                  </button>
+                ))}
               </div>
-            ))}
+            </FilterSection>
+
+            {/* Colour */}
+            <FilterSection title="Colour">
+              <div className="flex flex-col gap-2">
+                {ALL_COLOURS.map(c => {
+                  const hex = COLOUR_HEX[c];
+                  const active = filterColours.includes(c);
+                  return (
+                    <label key={c} className="flex items-center gap-2.5 cursor-pointer group">
+                      <span
+                        onClick={() => toggleItem(filterColours, setFilterColours, c)}
+                        className={`w-4 h-4 rounded-full border-[1.5px] flex-shrink-0 transition-all duration-150 ${active ? 'ring-1 ring-offset-1 ring-text' : 'ring-0'}`}
+                        style={{ background: hex || '#ccc', borderColor: hex ? 'transparent' : '#e5e5e5' }}
+                      />
+                      <input type="checkbox" checked={active} onChange={() => toggleItem(filterColours, setFilterColours, c)} className="sr-only" />
+                      <span className={`font-body text-sm transition-colors duration-150 ${active ? 'text-text font-medium' : 'text-text-mid group-hover:text-text'}`}>{c}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            </FilterSection>
+
+            {/* Price */}
+            <FilterSection title="Price">
+              {PRICE_RANGES.map(r => (
+                <label key={r.label} className="flex items-center gap-2.5 cursor-pointer group">
+                  <span
+                    className={`w-3.5 h-3.5 border flex items-center justify-center flex-shrink-0 transition-colors duration-150 ${filterPrices.includes(r.label) ? 'bg-text border-text' : 'border-border bg-white'}`}
+                  >
+                    {filterPrices.includes(r.label) && (
+                      <svg width="8" height="6" viewBox="0 0 8 6" fill="none">
+                        <path d="M1 3l2 2 4-4" stroke="white" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    )}
+                  </span>
+                  <input type="checkbox" checked={filterPrices.includes(r.label)} onChange={() => toggleItem(filterPrices, setFilterPrices, r.label)} className="sr-only" />
+                  <span className={`font-body text-sm transition-colors duration-150 ${filterPrices.includes(r.label) ? 'text-text font-medium' : 'text-text-mid group-hover:text-text'}`}>{r.label}</span>
+                </label>
+              ))}
+            </FilterSection>
           </aside>
         )}
 
@@ -277,6 +315,15 @@ const ProductListingPage = () => {
     </div>
   );
 };
+
+const FilterSection = ({ title, children }) => (
+  <div className="flex flex-col gap-3 border-b border-border pb-5">
+    <h3 className="font-body text-[0.6875rem] font-semibold tracking-widest uppercase text-text">
+      {title}
+    </h3>
+    <div className="flex flex-col gap-2">{children}</div>
+  </div>
+);
 
 const FilterToggleBtn = ({ active, count, onClick }) => {
   const [hovered, setHovered] = useState(false);

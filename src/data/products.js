@@ -50,6 +50,7 @@ export const products = [
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
     isNew: false,
     isBestSeller: true,
+    inStock: true,
     slug: 'chinar-abaya',
   },
   {
@@ -64,6 +65,7 @@ export const products = [
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     isNew: false,
     isBestSeller: true,
+    inStock: true,
     slug: 'massai-maxi-dress',
   },
   {
@@ -78,6 +80,7 @@ export const products = [
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
     isNew: false,
     isBestSeller: true,
+    inStock: true,
     slug: 'sakura-open-abaya',
   },
   {
@@ -92,6 +95,7 @@ export const products = [
     sizes: ['XXS', 'XS', 'S', 'M', 'L', 'XL'],
     isNew: false,
     isBestSeller: false,
+    inStock: false,
     slug: 'occasion-maxi-dress',
   },
   {
@@ -106,6 +110,7 @@ export const products = [
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     isNew: true,
     isBestSeller: false,
+    inStock: true,
     slug: 'linen-open-abaya',
   },
   {
@@ -120,6 +125,7 @@ export const products = [
     sizes: ['XXS', 'XS', 'S', 'M', 'L', 'XL'],
     isNew: true,
     isBestSeller: false,
+    inStock: true,
     slug: 'georgette-occasion-dress',
   },
   {
@@ -134,6 +140,7 @@ export const products = [
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
     isNew: true,
     isBestSeller: true,
+    inStock: true,
     slug: 'embroidered-nida-abaya',
   },
   {
@@ -148,6 +155,7 @@ export const products = [
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     isNew: true,
     isBestSeller: false,
+    inStock: true,
     slug: 'wrap-maxi-dress',
   },
   {
@@ -162,6 +170,7 @@ export const products = [
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
     isNew: false,
     isBestSeller: true,
+    inStock: true,
     slug: 'classic-closed-abaya',
   },
   {
@@ -176,6 +185,7 @@ export const products = [
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     isNew: true,
     isBestSeller: true,
+    inStock: true,
     slug: 'floral-print-maxi',
   },
   {
@@ -190,6 +200,9 @@ export const products = [
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     isNew: true,
     isBestSeller: true,
+    inStock: false,
+    isPreOrder: true,
+    preOrderDate: 'June 2025',
     slug: 'pearl-embellished-abaya',
   },
   {
@@ -204,6 +217,9 @@ export const products = [
     sizes: ['XXS', 'XS', 'S', 'M', 'L', 'XL'],
     isNew: true,
     isBestSeller: false,
+    inStock: false,
+    isPreOrder: true,
+    preOrderDate: 'July 2025',
     slug: 'crepe-formal-maxi',
   },
 ];
@@ -216,6 +232,5 @@ export const categories = [
 
 export const getSaleProducts = () => products.filter(p => p.badge === 'Sale');
 export const getNewProducts = () => products.filter(p => p.isNew);
-export const getBestSellers = () => products.filter(p => p.isBestSeller);
 export const getProductBySlug = slug => products.find(p => p.slug === slug);
 export const getProductsByCategory = cat => products.filter(p => p.category === cat);

@@ -68,9 +68,19 @@ const CartDrawer = () => {
                         <FiTrash2 size={13} />
                       </button>
                     </div>
-                    <p className="font-body text-xs text-text-muted tracking-wide">
-                      Size: {item.selectedSize}
-                    </p>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <p className="font-body text-xs text-text-muted tracking-wide">
+                        Size: {item.selectedSize}
+                      </p>
+                      {item.isPreOrder && (
+                        <span
+                          className="font-body text-[8px] tracking-[0.18em] uppercase text-white px-1.5 py-0.5 leading-none"
+                          style={{ background: '#7c6e5b' }}
+                        >
+                          Pre-Order{item.preOrderDate ? ` · ${item.preOrderDate}` : ''}
+                        </span>
+                      )}
+                    </div>
                     <div className="flex items-center justify-between mt-auto">
                       {/* Qty */}
                       <div className="flex items-center border border-border h-8">
@@ -110,6 +120,11 @@ const CartDrawer = () => {
               <p className="font-body text-xs text-text-muted tracking-wide">
                 Shipping calculated at checkout
               </p>
+              {items.some(i => i.isPreOrder) && (
+                <p className="font-body text-xs text-[#7c6e5b] tracking-wide leading-relaxed">
+                  Pre-order items will be dispatched separately when stock arrives. You will not be charged until dispatch.
+                </p>
+              )}
               <Link
                 to="/checkout"
                 onClick={closeCart}
